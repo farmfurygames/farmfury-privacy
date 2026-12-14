@@ -73,13 +73,23 @@ th { background: #f0f0f0; }
 <h3>2.2 Firebase Crashlytics (Crash Reporting)</h3>
 <p>Crashlytics may collect:</p>
 <ul>
-<li>Anonymous session ID (randomly generated, not linked to any identity)</li>
+<li>Anonymous session ID (random, created fresh at each launch; not linked to any identity)</li>
+<li>Firebase installation ID (an app-instance identifier created by Firebase; it stays the same until you reinstall the Game or clear its data)</li>
 <li>Device model and manufacturer</li>
 <li>Operating system version</li>
 <li>App version</li>
 <li>Crash stack traces and error logs</li>
 </ul>
 <p><strong>No personally identifiable information is collected.</strong></p>
+<p>To help us reproduce a crash, each report also carries a few game details:</p>
+<ul>
+<li>Selected character, best wave and current wave</li>
+<li>Save-file check results (whether the save looked altered, inconsistent or unreadable)</li>
+<li>How many hours the device clock was off, only when a clock mismatch is detected</li>
+<li>How long the app froze, only when a freeze is detected</li>
+<li>A short log of recent game events: waves started, deaths and game over (with wave and score), acorns spent in the game (with amounts), language changes, ad loading and display results, consent-form status, clock-check results, leaderboard sign-in and save events</li>
+</ul>
+<p>None of these contain your name, contact details or precise location.</p>
 <p>See <a href="https://firebase.google.com/support/privacy">Firebase Privacy</a>.</p>
 
 <h3>2.3 Google Analytics for Firebase</h3>
@@ -91,8 +101,8 @@ th { background: #f0f0f0; }
 <li>Country and language settings</li>
 </ul>
 <p>The Game does not send any custom gameplay events.</p>
-<p>Analytics collection starts only after the ad-consent check (Google UMP) has finished with consent obtained or not required; before that, analytics collection is off.</p>
-<p>This applies at every launch: the Game switches analytics collection off again each time it starts.</p>
+<p>Analytics is switched on only where ad consent is not required by law, that is, where Google's consent check (UMP) reports that no consent is needed (for example outside the European Economic Area, the United Kingdom and Switzerland).</p>
+<p>Where consent is required, Analytics stays off whatever you choose on the consent form; accepting ad consent does not turn it on. At every launch the Game switches Analytics off again before the consent check runs, so it never carries over from a previous session.</p>
 <p><strong>No personally identifiable information is collected.</strong></p>
 
 <h3>2.4 Google Play Games Services (Leaderboard)</h3>
@@ -113,7 +123,7 @@ th { background: #f0f0f0; }
 </ul>
 
 <h2>4. Personalized vs. Non-Personalized Ads</h2>
-<p>If you are in the European Economic Area, the United Kingdom or Switzerland, the Game uses Google's User Messaging Platform (UMP) to ask for your advertising consent through an IAB TCF v2.2 consent form on first launch. You may allow or decline personalized advertising; your choice is passed to AdMob as a standard TCF consent string. You can change it at any time in Settings > "Ad Preferences", which re-opens the same form. Outside these regions, personalized ads are shown by default and you can opt out in your device's advertising settings (Android: Settings > Google > Ads).</p>
+<p>If you are in the European Economic Area, the United Kingdom or Switzerland, the Game uses Google's User Messaging Platform (UMP) to ask for your advertising consent through an IAB TCF v2.2 consent form on first launch. You may allow or decline personalized advertising; your choice is passed to AdMob as a standard TCF consent string. You can change it at any time in Settings > "Ad Preferences", which re-opens the same form. Outside these regions, personalized ads are shown by default and you can opt out in your device's advertising settings (Android: Settings > Google > Ads). Your choice on this form covers advertising only: in these regions Google Analytics for Firebase stays off whichever option you choose (see section 2.3).</p>
 
 <h2>5. App Store Rating Prompt</h2>
 <p>The Game may occasionally invite you to rate it on Google Play. The invitation is triggered by local gameplay milestones only (sessions played, runs completed, and whether your most recent run set a personal record). The Game collects and transmits nothing as part of this prompt.</p>
@@ -191,13 +201,23 @@ th { background: #f0f0f0; }
 <h3>2.2 Firebase Crashlytics (Informes de errores)</h3>
 <p>Crashlytics puede recopilar:</p>
 <ul>
-<li>ID de sesi&#243;n an&#243;nimo (generado aleatoriamente)</li>
+<li>ID de sesión anónimo (aleatorio, se crea de nuevo en cada inicio; no vinculado a ninguna identidad)</li>
+<li>ID de instalación de Firebase (un identificador de la instancia de la app creado por Firebase; se mantiene igual hasta que reinstales el Juego o borres sus datos)</li>
 <li>Modelo y fabricante del dispositivo</li>
 <li>Versi&#243;n del sistema operativo</li>
 <li>Versi&#243;n de la aplicaci&#243;n</li>
 <li>Trazas de errores y registros</li>
 </ul>
 <p><strong>No se recopila informaci&#243;n personal identificable.</strong></p>
+<p>Para ayudarnos a reproducir un fallo, cada informe incluye también algunos datos del juego:</p>
+<ul>
+<li>Personaje seleccionado, mejor oleada y oleada actual</li>
+<li>Resultado de la comprobación de la partida guardada (si parecía alterada, incoherente o ilegible)</li>
+<li>Cuántas horas iba desfasado el reloj del dispositivo, solo cuando se detecta un desfase</li>
+<li>Cuánto tiempo se congeló la app, solo cuando se detecta un bloqueo</li>
+<li>Un breve registro de eventos recientes del juego: oleadas iniciadas, muertes y fin de partida (con oleada y puntuación), bellotas gastadas en el juego (con cantidades), cambios de idioma, resultados de carga y visualización de anuncios, estado del formulario de consentimiento, resultados de la comprobación del reloj, inicio de sesión en la clasificación y guardados</li>
+</ul>
+<p>Nada de esto contiene tu nombre, tus datos de contacto ni tu ubicación precisa.</p>
 
 <h3>2.3 Google Analytics para Firebase</h3>
 <p>Analytics puede recopilar:</p>
@@ -208,8 +228,8 @@ th { background: #f0f0f0; }
 <li>Pa&#237;s e idioma</li>
 </ul>
 <p>El Juego no env&#237;a eventos de juego personalizados.</p>
-<p>La recopilación de Analytics solo comienza cuando la comprobación del consentimiento de anuncios (Google UMP) ha terminado con el consentimiento obtenido o no requerido; antes de eso, la recopilación de Analytics está desactivada.</p>
-<p>Esto se aplica en cada inicio: el Juego vuelve a desactivar la recopilación de Analytics cada vez que se abre.</p>
+<p>Analytics solo se activa donde la ley no exige consentimiento para anuncios, es decir, donde la comprobación de consentimiento de Google (UMP) indica que no hace falta (por ejemplo, fuera del Espacio Económico Europeo, el Reino Unido y Suiza).</p>
+<p>Donde el consentimiento es obligatorio, Analytics permanece desactivado elijas lo que elijas en el formulario; aceptar el consentimiento de anuncios no lo activa. En cada inicio, el Juego vuelve a desactivar Analytics antes de comprobar el consentimiento, así que nunca se arrastra de una sesión anterior.</p>
 <p><strong>No se recopila informaci&#243;n personal.</strong></p>
 
 <h3>2.4 Google Play Games Services (Clasificación)</h3>
@@ -230,7 +250,7 @@ th { background: #f0f0f0; }
 </ul>
 
 <h2>4. Anuncios personalizados vs. no personalizados</h2>
-<p>Si te encuentras en el Espacio Econ&#243;mico Europeo, el Reino Unido o Suiza, el Juego usa la User Messaging Platform (UMP) de Google para pedirte el consentimiento publicitario mediante un formulario IAB TCF v2.2 al iniciarlo por primera vez. Puedes permitir o rechazar la publicidad personalizada; tu elecci&#243;n se env&#237;a a AdMob como cadena de consentimiento TCF est&#225;ndar. Puedes cambiarla en cualquier momento en Ajustes > "Preferencias de anuncios", que vuelve a abrir el mismo formulario. Fuera de estas regiones se muestran anuncios personalizados por defecto y puedes desactivarlos en los ajustes de publicidad de tu dispositivo (Android: Ajustes > Google > Anuncios).</p>
+<p>Si te encuentras en el Espacio Econ&#243;mico Europeo, el Reino Unido o Suiza, el Juego usa la User Messaging Platform (UMP) de Google para pedirte el consentimiento publicitario mediante un formulario IAB TCF v2.2 al iniciarlo por primera vez. Puedes permitir o rechazar la publicidad personalizada; tu elecci&#243;n se env&#237;a a AdMob como cadena de consentimiento TCF est&#225;ndar. Puedes cambiarla en cualquier momento en Ajustes > "Preferencias de anuncios", que vuelve a abrir el mismo formulario. Fuera de estas regiones se muestran anuncios personalizados por defecto y puedes desactivarlos en los ajustes de publicidad de tu dispositivo (Android: Ajustes > Google > Anuncios). Tu elección en este formulario solo afecta a la publicidad: en estas regiones Google Analytics para Firebase permanece desactivado elijas la opción que elijas (consulta la sección 2.3).</p>
 
 <h2>5. Solicitud de valoración en la tienda</h2>
 <p>El Juego puede invitarte ocasionalmente a valorarlo en Google Play. La invitación se activa únicamente por hitos locales de juego (sesiones jugadas, partidas completadas y si tu última partida estableció un récord personal). El Juego no recopila ni transmite nada como parte de este aviso.</p>
@@ -306,13 +326,23 @@ th { background: #f0f0f0; }
 
 <h3>2.2 Firebase Crashlytics (Rapports de plantage)</h3>
 <ul>
-<li>ID de session anonyme (g&#233;n&#233;r&#233; al&#233;atoirement)</li>
+<li>ID de session anonyme (aléatoire, recréé à chaque lancement ; non lié à une identité)</li>
+<li>ID d'installation Firebase (un identifiant d'instance de l'application créé par Firebase ; il reste le même jusqu'à ce que vous réinstalliez le Jeu ou effaciez ses données)</li>
 <li>Mod&#232;le et fabricant de l'appareil</li>
 <li>Version du syst&#232;me d'exploitation</li>
 <li>Version de l'application</li>
 <li>Traces d'erreurs et journaux</li>
 </ul>
 <p><strong>Aucune information personnellement identifiable n'est collect&#233;e.</strong></p>
+<p>Pour nous aider à reproduire un plantage, chaque rapport contient aussi quelques informations de jeu :</p>
+<ul>
+<li>Personnage sélectionné, meilleure vague et vague en cours</li>
+<li>Résultat de la vérification de la sauvegarde (si elle semblait modifiée, incohérente ou illisible)</li>
+<li>Le décalage de l'horloge de l'appareil, en heures, uniquement lorsqu'un décalage est détecté</li>
+<li>La durée d'un gel de l'application, uniquement lorsqu'un gel est détecté</li>
+<li>Un court journal des derniers événements du jeu : vagues lancées, défaites et fin de partie (avec vague et score), glands dépensés dans le jeu (avec les montants), changements de langue, résultats du chargement et de l'affichage des publicités, état du formulaire de consentement, résultats de la vérification de l'horloge, connexion au classement et sauvegardes</li>
+</ul>
+<p>Aucune de ces informations ne contient votre nom, vos coordonnées ou votre position précise.</p>
 
 <h3>2.3 Google Analytics pour Firebase</h3>
 <ul>
@@ -322,8 +352,8 @@ th { background: #f0f0f0; }
 <li>Pays et param&#232;tres de langue</li>
 </ul>
 <p>Le Jeu n'envoie aucun &#233;v&#233;nement de jeu personnalis&#233;.</p>
-<p>La collecte Analytics ne démarre qu'une fois la vérification du consentement publicitaire (Google UMP) terminée, avec un consentement obtenu ou non requis ; avant cela, la collecte Analytics est désactivée.</p>
-<p>Cela s'applique à chaque lancement : le Jeu désactive à nouveau la collecte Analytics à chaque démarrage.</p>
+<p>Analytics n'est activé que là où la loi n'exige pas de consentement publicitaire, c'est-à-dire là où la vérification du consentement de Google (UMP) indique qu'aucun consentement n'est nécessaire (par exemple en dehors de l'Espace économique européen, du Royaume-Uni et de la Suisse).</p>
+<p>Là où le consentement est obligatoire, Analytics reste désactivé quel que soit votre choix dans le formulaire ; accepter le consentement publicitaire ne l'active pas. À chaque lancement, le Jeu désactive à nouveau Analytics avant de vérifier le consentement : il n'est donc jamais reporté d'une session précédente.</p>
 <p><strong>Aucune information personnelle n'est collect&#233;e.</strong></p>
 
 <h3>2.4 Google Play Games Services (Classement)</h3>
@@ -344,7 +374,7 @@ th { background: #f0f0f0; }
 </ul>
 
 <h2>4. Publicit&#233;s personnalis&#233;es vs. non personnalis&#233;es</h2>
-<p>Si vous vous trouvez dans l'Espace &#233;conomique europ&#233;en, au Royaume-Uni ou en Suisse, le Jeu utilise la User Messaging Platform (UMP) de Google pour recueillir votre consentement publicitaire via un formulaire IAB TCF v2.2 au premier lancement. Vous pouvez autoriser ou refuser la publicit&#233; personnalis&#233;e&#160;; votre choix est transmis &#224; AdMob sous forme de cha&#238;ne de consentement TCF standard. Vous pouvez le modifier &#224; tout moment dans Param&#232;tres > "Pr&#233;f&#233;rences publicitaires", qui rouvre le m&#234;me formulaire. En dehors de ces r&#233;gions, des publicit&#233;s personnalis&#233;es sont affich&#233;es par d&#233;faut et vous pouvez les d&#233;sactiver dans les param&#232;tres publicitaires de votre appareil (Android&#160;: Param&#232;tres > Google > Annonces).</p>
+<p>Si vous vous trouvez dans l'Espace &#233;conomique europ&#233;en, au Royaume-Uni ou en Suisse, le Jeu utilise la User Messaging Platform (UMP) de Google pour recueillir votre consentement publicitaire via un formulaire IAB TCF v2.2 au premier lancement. Vous pouvez autoriser ou refuser la publicit&#233; personnalis&#233;e&#160;; votre choix est transmis &#224; AdMob sous forme de cha&#238;ne de consentement TCF standard. Vous pouvez le modifier &#224; tout moment dans Param&#232;tres > "Pr&#233;f&#233;rences publicitaires", qui rouvre le m&#234;me formulaire. En dehors de ces r&#233;gions, des publicit&#233;s personnalis&#233;es sont affich&#233;es par d&#233;faut et vous pouvez les d&#233;sactiver dans les param&#232;tres publicitaires de votre appareil (Android&#160;: Param&#232;tres > Google > Annonces). Votre choix dans ce formulaire ne concerne que la publicité : dans ces régions, Google Analytics pour Firebase reste désactivé quelle que soit l'option choisie (voir la section 2.3).</p>
 
 <h2>5. Invitation à noter l'application</h2>
 <p>Le Jeu peut occasionnellement vous inviter à le noter sur Google Play. L'invitation est déclenchée uniquement par des jalons de jeu locaux (sessions jouées, parties terminées, et si votre dernière partie a établi un record personnel). Le Jeu ne collecte ni ne transmet rien dans le cadre de cette invitation.</p>
@@ -412,14 +442,23 @@ th { background: #f0f0f0; }
 <ul><li>Identificador de publicidade (Ad ID)</li><li>Endere&#231;o IP</li><li>Informa&#231;&#245;es do dispositivo</li><li>Localiza&#231;&#227;o aproximada</li><li>Dados de uso e intera&#231;&#227;o com an&#250;ncios</li></ul>
 
 <h3>2.2 Firebase Crashlytics</h3>
-<ul><li>ID de sess&#227;o an&#244;nimo</li><li>Modelo do dispositivo</li><li>Vers&#227;o do SO</li><li>Vers&#227;o do app</li><li>Logs de erro</li></ul>
+<ul><li>ID de sessão anônimo (aleatório, criado de novo a cada abertura; não vinculado a nenhuma identidade)</li><li>ID de instalação do Firebase (um identificador da instância do app criado pelo Firebase; continua o mesmo até você reinstalar o Jogo ou limpar os dados dele)</li><li>Modelo do dispositivo</li><li>Vers&#227;o do SO</li><li>Vers&#227;o do app</li><li>Logs de erro</li></ul>
 <p><strong>Nenhuma informa&#231;&#227;o pessoalmente identific&#225;vel &#233; coletada.</strong></p>
+<p>Para nos ajudar a reproduzir uma falha, cada relatório também traz alguns dados do jogo:</p>
+<ul>
+<li>Personagem selecionado, melhor onda e onda atual</li>
+<li>Resultado da verificação do jogo salvo (se parecia alterado, inconsistente ou ilegível)</li>
+<li>Quantas horas o relógio do aparelho estava errado, somente quando uma diferença é detectada</li>
+<li>Por quanto tempo o app travou, somente quando um travamento é detectado</li>
+<li>Um registro curto de eventos recentes do jogo: ondas iniciadas, mortes e fim de jogo (com onda e pontuação), bolotas gastas no jogo (com valores), mudanças de idioma, resultados de carregamento e exibição de anúncios, status do formulário de consentimento, resultados da verificação do relógio, login no placar e salvamentos</li>
+</ul>
+<p>Nada disso contém seu nome, seus dados de contato ou sua localização exata.</p>
 
 <h3>2.3 Google Analytics para Firebase</h3>
 <ul><li>ID an&#244;nimo da inst&#226;ncia do app (gerado pelo SDK do Firebase)</li><li>Eventos do app</li><li>Tipo de dispositivo</li><li>Pa&#237;s e idioma</li></ul>
 <p>O Jogo n&#227;o envia eventos de jogo personalizados.</p>
-<p>A coleta do Analytics só começa depois que a verificação de consentimento de anúncios (Google UMP) termina com o consentimento obtido ou não exigido; antes disso, a coleta do Analytics fica desativada.</p>
-<p>Isso vale para cada abertura: o Jogo desativa novamente a coleta do Analytics sempre que é iniciado.</p>
+<p>O Analytics só é ativado onde a lei não exige consentimento para anúncios, ou seja, onde a verificação de consentimento do Google (UMP) informa que ele não é necessário (por exemplo, fora do Espaço Econômico Europeu, do Reino Unido e da Suíça).</p>
+<p>Onde o consentimento é obrigatório, o Analytics fica desativado seja qual for sua escolha no formulário; aceitar o consentimento de anúncios não o ativa. A cada abertura, o Jogo desativa o Analytics de novo antes de verificar o consentimento, então ele nunca é herdado de uma sessão anterior.</p>
 
 <h3>2.4 Google Play Games Services (Ranking)</h3>
 <p>Se você fizer login, o Play Games Services pode coletar:</p>
@@ -432,7 +471,7 @@ th { background: #f0f0f0; }
 <ul><li><strong>Publicidade:</strong> Exibir an&#250;ncios</li><li><strong>An&#225;lise:</strong> Melhorar o Jogo</li><li><strong>Relat&#243;rios de falhas:</strong> Corrigir erros</li></ul>
 
 <h2>4. An&#250;ncios personalizados vs. n&#227;o personalizados</h2>
-<p>Se voc&#234; estiver no Espa&#231;o Econ&#244;mico Europeu, no Reino Unido ou na Su&#237;&#231;a, o Jogo usa a User Messaging Platform (UMP) do Google para pedir seu consentimento de publicidade por meio de um formul&#225;rio IAB TCF v2.2 no primeiro lan&#231;amento. Voc&#234; pode permitir ou recusar an&#250;ncios personalizados; sua escolha &#233; enviada ao AdMob como uma string de consentimento TCF padr&#227;o. Voc&#234; pode alter&#225;-la a qualquer momento em Configura&#231;&#245;es > "Prefer&#234;ncias de an&#250;ncios", que reabre o mesmo formul&#225;rio. Fora dessas regi&#245;es, an&#250;ncios personalizados s&#227;o exibidos por padr&#227;o e voc&#234; pode desativ&#225;-los nas configura&#231;&#245;es de publicidade do seu dispositivo (Android: Configura&#231;&#245;es > Google > An&#250;ncios).</p>
+<p>Se voc&#234; estiver no Espa&#231;o Econ&#244;mico Europeu, no Reino Unido ou na Su&#237;&#231;a, o Jogo usa a User Messaging Platform (UMP) do Google para pedir seu consentimento de publicidade por meio de um formul&#225;rio IAB TCF v2.2 no primeiro lan&#231;amento. Voc&#234; pode permitir ou recusar an&#250;ncios personalizados; sua escolha &#233; enviada ao AdMob como uma string de consentimento TCF padr&#227;o. Voc&#234; pode alter&#225;-la a qualquer momento em Configura&#231;&#245;es > "Prefer&#234;ncias de an&#250;ncios", que reabre o mesmo formul&#225;rio. Fora dessas regi&#245;es, an&#250;ncios personalizados s&#227;o exibidos por padr&#227;o e voc&#234; pode desativ&#225;-los nas configura&#231;&#245;es de publicidade do seu dispositivo (Android: Configura&#231;&#245;es > Google > An&#250;ncios). Sua escolha neste formulário vale só para a publicidade: nessas regiões o Google Analytics para Firebase fica desativado qualquer que seja a opção escolhida (veja a seção 2.3).</p>
 
 <h2>5. Pedido de avaliação na loja</h2>
 <p>O Jogo pode ocasionalmente convidá-lo a avaliá-lo no Google Play. O convite é acionado apenas por marcos locais de jogo (sessões jogadas, partidas concluídas e se a sua última partida estabeleceu um recorde pessoal). O Jogo não recolhe nem transmite nada como parte deste pedido.</p>
@@ -495,14 +534,23 @@ th { background: #f0f0f0; }
 <ul><li>Identificador de publicitat (Ad ID)</li><li>Adre&#231;a IP</li><li>Informaci&#243; del dispositiu</li><li>Ubicaci&#243; aproximada</li><li>Dades d'&#250;s i interacci&#243; amb anuncis</li></ul>
 
 <h3>2.2 Firebase Crashlytics</h3>
-<ul><li>ID de sessi&#243; an&#242;nim</li><li>Model del dispositiu</li><li>Versi&#243; del SO</li><li>Versi&#243; de l'app</li><li>Registres d'errors</li></ul>
+<ul><li>ID de sessió anònim (aleatori, es crea de nou a cada inici; no vinculat a cap identitat)</li><li>ID d'instal·lació de Firebase (un identificador de la instància de l'app creat per Firebase; es manté igual fins que reinstal·lis el Joc o n'esborris les dades)</li><li>Model del dispositiu</li><li>Versi&#243; del SO</li><li>Versi&#243; de l'app</li><li>Registres d'errors</li></ul>
 <p><strong>No es recull cap informaci&#243; personal identificable.</strong></p>
+<p>Per ajudar-nos a reproduir un error, cada informe també inclou algunes dades del joc:</p>
+<ul>
+<li>Personatge seleccionat, millor onada i onada actual</li>
+<li>Resultat de la comprovació de la partida desada (si semblava alterada, incoherent o il·legible)</li>
+<li>Quantes hores anava desfasat el rellotge del dispositiu, només quan es detecta un desfasament</li>
+<li>Quant de temps es va bloquejar l'app, només quan es detecta un bloqueig</li>
+<li>Un registre breu d'esdeveniments recents del joc: onades iniciades, morts i final de partida (amb onada i puntuació), glans gastades al joc (amb quantitats), canvis d'idioma, resultats de càrrega i visualització d'anuncis, estat del formulari de consentiment, resultats de la comprovació del rellotge, inici de sessió a la classificació i desades</li>
+</ul>
+<p>Res d'això conté el teu nom, les teves dades de contacte ni la teva ubicació precisa.</p>
 
 <h3>2.3 Google Analytics per a Firebase</h3>
 <ul><li>ID an&#242;nim d'inst&#224;ncia de l'app (generat per l'SDK de Firebase)</li><li>Esdeveniments de l'app</li><li>Tipus de dispositiu</li><li>Pa&#237;s i idioma</li></ul>
 <p>El Joc no envia cap esdeveniment de joc personalitzat.</p>
-<p>La recollida d'Analytics només comença quan la comprovació del consentiment d'anuncis (Google UMP) ha acabat amb el consentiment obtingut o no requerit; abans d'això, la recollida d'Analytics està desactivada.</p>
-<p>Això s'aplica a cada inici: el Joc torna a desactivar la recollida d'Analytics cada vegada que s'obre.</p>
+<p>Analytics només s'activa on la llei no exigeix consentiment per als anuncis, és a dir, on la comprovació de consentiment de Google (UMP) indica que no cal (per exemple, fora de l'Espai Econòmic Europeu, el Regne Unit i Suïssa).</p>
+<p>On el consentiment és obligatori, Analytics es manté desactivat triïs el que triïs al formulari; acceptar el consentiment d'anuncis no l'activa. A cada inici, el Joc torna a desactivar Analytics abans de comprovar el consentiment, de manera que mai no s'arrossega d'una sessió anterior.</p>
 
 <h3>2.4 Google Play Games Services (Classificació)</h3>
 <p>Si inicies sessió, Play Games Services pot recopilar:</p>
@@ -515,7 +563,7 @@ th { background: #f0f0f0; }
 <ul><li><strong>Publicitat:</strong> Mostrar anuncis</li><li><strong>An&#224;lisi:</strong> Millorar el Joc</li><li><strong>Informes d'errors:</strong> Corregir errors</li></ul>
 
 <h2>4. Anuncis personalitzats vs. no personalitzats</h2>
-<p>Si ets a l'Espai Econ&#242;mic Europeu, al Regne Unit o a Su&#239;ssa, el Joc fa servir la User Messaging Platform (UMP) de Google per demanar-te el consentiment publicitari mitjan&#231;ant un formulari IAB TCF v2.2 al primer inici. Pots permetre o rebutjar la publicitat personalitzada; la teva tria s'envia a AdMob com una cadena de consentiment TCF est&#224;ndard. Pots canviar-la en qualsevol moment a Configuraci&#243; > "Prefer&#232;ncies d'anuncis", que torna a obrir el mateix formulari. Fora d'aquestes regions es mostren anuncis personalitzats per defecte i pots desactivar-los a la configuraci&#243; publicit&#224;ria del dispositiu (Android: Configuraci&#243; > Google > Anuncis).</p>
+<p>Si ets a l'Espai Econ&#242;mic Europeu, al Regne Unit o a Su&#239;ssa, el Joc fa servir la User Messaging Platform (UMP) de Google per demanar-te el consentiment publicitari mitjan&#231;ant un formulari IAB TCF v2.2 al primer inici. Pots permetre o rebutjar la publicitat personalitzada; la teva tria s'envia a AdMob com una cadena de consentiment TCF est&#224;ndard. Pots canviar-la en qualsevol moment a Configuraci&#243; > "Prefer&#232;ncies d'anuncis", que torna a obrir el mateix formulari. Fora d'aquestes regions es mostren anuncis personalitzats per defecte i pots desactivar-los a la configuraci&#243; publicit&#224;ria del dispositiu (Android: Configuraci&#243; > Google > Anuncis). La teva tria en aquest formulari només afecta la publicitat: en aquestes regions Google Analytics per a Firebase es manté desactivat triïs l'opció que triïs (consulta la secció 2.3).</p>
 
 <h2>5. Sol·licitud de valoració a la botiga</h2>
 <p>El Joc pot convidar-te ocasionalment a valorar-lo a Google Play. La invitació s'activa només per fites locals de joc (sessions jugades, partides completades i si la teva darrera partida ha establert un rècord personal). El Joc no recull ni transmet res com a part d'aquest avís.</p>
@@ -578,14 +626,23 @@ th { background: #f0f0f0; }
 <ul><li>Reklam kimli&#287;i (Ad ID)</li><li>IP adresi</li><li>Cihaz bilgisi</li><li>Yakla&#351;&#305;k konum</li><li>Uygulama kullan&#305;m verileri</li></ul>
 
 <h3>2.2 Firebase Crashlytics</h3>
-<ul><li>Anonim oturum kimli&#287;i</li><li>Cihaz modeli</li><li>&#304;&#351;letim sistemi s&#252;r&#252;m&#252;</li><li>Uygulama s&#252;r&#252;m&#252;</li><li>Hata g&#252;nl&#252;kleri</li></ul>
+<ul><li>Anonim oturum kimliği (rastgele, her açılışta yeniden oluşturulur; hiçbir kimlikle ilişkili değildir)</li><li>Firebase kurulum kimliği (Firebase'in oluşturduğu bir uygulama örneği tanımlayıcısı; Oyunu yeniden yükleyene veya verilerini silene kadar aynı kalır)</li><li>Cihaz modeli</li><li>&#304;&#351;letim sistemi s&#252;r&#252;m&#252;</li><li>Uygulama s&#252;r&#252;m&#252;</li><li>Hata g&#252;nl&#252;kleri</li></ul>
 <p><strong>Ki&#351;isel olarak tan&#305;mlanabilir bilgi toplanmaz.</strong></p>
+<p>Bir çökmeyi yeniden oluşturabilmemiz için her rapora birkaç oyun bilgisi de eklenir:</p>
+<ul>
+<li>Seçili karakter, en iyi dalga ve mevcut dalga</li>
+<li>Kayıt dosyası kontrolünün sonucu (kaydın değiştirilmiş, tutarsız veya okunamaz görünüp görünmediği)</li>
+<li>Cihaz saatinin kaç saat saptığı; yalnızca bir saat uyuşmazlığı algılandığında</li>
+<li>Uygulamanın ne kadar süre donduğu; yalnızca bir donma algılandığında</li>
+<li>Son oyun olaylarının kısa bir günlüğü: başlayan dalgalar, ölümler ve oyun sonu (dalga ve skorla birlikte), oyunda harcanan palamutlar (miktarlarıyla), dil değişiklikleri, reklam yükleme ve gösterim sonuçları, izin formunun durumu, saat kontrolü sonuçları, skor tablosu oturum açma ve kayıt olayları</li>
+</ul>
+<p>Bunların hiçbiri adınızı, iletişim bilgilerinizi veya kesin konumunuzu içermez.</p>
 
 <h3>2.3 Google Analytics</h3>
 <ul><li>Anonim uygulama örneği kimliği (Firebase SDK tarafından oluşturulur)</li><li>Uygulama olaylar&#305;</li><li>Cihaz t&#252;r&#252;</li><li>&#220;lke ve dil</li></ul>
 <p>Oyun özel oyun olayı göndermez.</p>
-<p>Analytics veri toplama, reklam izni kontrolü (Google UMP) izin alınarak veya izin gerekmeden tamamlandıktan sonra başlar; bundan önce Analytics veri toplama kapalıdır.</p>
-<p>Bu her açılışta geçerlidir: Oyun her başladığında Analytics veri toplamayı yeniden kapatır.</p>
+<p>Analytics yalnızca yasanın reklam izni gerektirmediği yerlerde, yani Google'ın izin kontrolünün (UMP) izin gerekmediğini bildirdiği yerlerde açılır (örneğin Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre dışında).</p>
+<p>İznin zorunlu olduğu yerlerde, izin formunda ne seçerseniz seçin Analytics kapalı kalır; reklam iznini kabul etmek onu açmaz. Oyun her açılışta, izin kontrolünden önce Analytics'i yeniden kapatır; böylece önceki oturumdan asla devralınmaz.</p>
 
 <h3>2.4 Google Play Games Services (Skor Tablosu)</h3>
 <p>Oturum açarsanız, Play Games Services şunları toplayabilir:</p>
@@ -598,7 +655,7 @@ th { background: #f0f0f0; }
 <ul><li><strong>Reklamc&#305;l&#305;k:</strong> Reklam g&#246;sterme</li><li><strong>Analitik:</strong> Oyunu geli&#351;tirme</li><li><strong>&#199;&#246;kme raporlar&#305;:</strong> Hatalar&#305; d&#252;zeltme</li></ul>
 
 <h2>4. Ki&#351;iselle&#351;tirilmi&#351; vs. ki&#351;iselle&#351;tirilmemi&#351; reklamlar</h2>
-<p>Avrupa Ekonomik Alan&#305;, Birle&#351;ik Krall&#305;k veya &#304;svi&#231;re'deyseniz Oyun, ilk ba&#351;latmada IAB TCF v2.2 uyumlu bir onay formu arac&#305;l&#305;&#287;&#305;yla reklam onay&#305;n&#305;z&#305; almak i&#231;in Google'&#305;n User Messaging Platform (UMP) hizmetini kullan&#305;r. Ki&#351;iselle&#351;tirilmi&#351; reklamlara izin verebilir veya reddedebilirsiniz; se&#231;iminiz AdMob'a standart bir TCF onay dizesi olarak iletilir. Se&#231;iminizi istedi&#287;iniz zaman Ayarlar > "Reklam Tercihleri" b&#246;l&#252;m&#252;nden de&#287;i&#351;tirebilirsiniz; bu, ayn&#305; formu yeniden a&#231;ar. Bu b&#246;lgelerin d&#305;&#351;&#305;nda varsay&#305;lan olarak ki&#351;iselle&#351;tirilmi&#351; reklamlar g&#246;sterilir ve cihaz&#305;n&#305;z&#305;n reklam ayarlar&#305;ndan (Android: Ayarlar > Google > Reklamlar) devre d&#305;&#351;&#305; b&#305;rakabilirsiniz.</p>
+<p>Avrupa Ekonomik Alan&#305;, Birle&#351;ik Krall&#305;k veya &#304;svi&#231;re'deyseniz Oyun, ilk ba&#351;latmada IAB TCF v2.2 uyumlu bir onay formu arac&#305;l&#305;&#287;&#305;yla reklam onay&#305;n&#305;z&#305; almak i&#231;in Google'&#305;n User Messaging Platform (UMP) hizmetini kullan&#305;r. Ki&#351;iselle&#351;tirilmi&#351; reklamlara izin verebilir veya reddedebilirsiniz; se&#231;iminiz AdMob'a standart bir TCF onay dizesi olarak iletilir. Se&#231;iminizi istedi&#287;iniz zaman Ayarlar > "Reklam Tercihleri" b&#246;l&#252;m&#252;nden de&#287;i&#351;tirebilirsiniz; bu, ayn&#305; formu yeniden a&#231;ar. Bu b&#246;lgelerin d&#305;&#351;&#305;nda varsay&#305;lan olarak ki&#351;iselle&#351;tirilmi&#351; reklamlar g&#246;sterilir ve cihaz&#305;n&#305;z&#305;n reklam ayarlar&#305;ndan (Android: Ayarlar > Google > Reklamlar) devre d&#305;&#351;&#305; b&#305;rakabilirsiniz. Bu formdaki seçiminiz yalnızca reklamları kapsar: bu bölgelerde Firebase için Google Analytics, hangi seçeneği seçerseniz seçin kapalı kalır (bkz. bölüm 2.3).</p>
 
 <h2>5. Mağaza Puanlama İsteği</h2>
 <p>Oyun zaman zaman sizi Google Play'de puan vermeye davet edebilir. Bu davet yalnızca yerel oyun kilometre taşlarıyla tetiklenir (oynanan oturumlar, tamamlanan turlar ve son turunuzun kişisel rekor kırıp kırmadığı). Oyun bu istem kapsamında hiçbir şey toplamaz ve iletmez.</p>
@@ -661,14 +718,23 @@ th { background: #f0f0f0; }
 <ul><li>&#1056;&#1077;&#1082;&#1083;&#1072;&#1084;&#1085;&#1099;&#1081; &#1080;&#1076;&#1077;&#1085;&#1090;&#1080;&#1092;&#1080;&#1082;&#1072;&#1090;&#1086;&#1088; (Ad ID)</li><li>IP-&#1072;&#1076;&#1088;&#1077;&#1089;</li><li>&#1048;&#1085;&#1092;&#1086;&#1088;&#1084;&#1072;&#1094;&#1080;&#1103; &#1086;&#1073; &#1091;&#1089;&#1090;&#1088;&#1086;&#1081;&#1089;&#1090;&#1074;&#1077;</li><li>&#1055;&#1088;&#1080;&#1073;&#1083;&#1080;&#1079;&#1080;&#1090;&#1077;&#1083;&#1100;&#1085;&#1086;&#1077; &#1084;&#1077;&#1089;&#1090;&#1086;&#1087;&#1086;&#1083;&#1086;&#1078;&#1077;&#1085;&#1080;&#1077;</li><li>&#1044;&#1072;&#1085;&#1085;&#1099;&#1077; &#1080;&#1089;&#1087;&#1086;&#1083;&#1100;&#1079;&#1086;&#1074;&#1072;&#1085;&#1080;&#1103;</li></ul>
 
 <h3>2.2 Firebase Crashlytics</h3>
-<ul><li>&#1040;&#1085;&#1086;&#1085;&#1080;&#1084;&#1085;&#1099;&#1081; ID &#1089;&#1077;&#1089;&#1089;&#1080;&#1080;</li><li>&#1052;&#1086;&#1076;&#1077;&#1083;&#1100; &#1091;&#1089;&#1090;&#1088;&#1086;&#1081;&#1089;&#1090;&#1074;&#1072;</li><li>&#1042;&#1077;&#1088;&#1089;&#1080;&#1103; &#1054;&#1057;</li><li>&#1042;&#1077;&#1088;&#1089;&#1080;&#1103; &#1087;&#1088;&#1080;&#1083;&#1086;&#1078;&#1077;&#1085;&#1080;&#1103;</li><li>&#1046;&#1091;&#1088;&#1085;&#1072;&#1083;&#1099; &#1086;&#1096;&#1080;&#1073;&#1086;&#1082;</li></ul>
+<ul><li>Анонимный ID сессии (случайный, создаётся заново при каждом запуске; не связан с вашей личностью)</li><li>ID установки Firebase (идентификатор экземпляра приложения, созданный Firebase; он не меняется, пока вы не переустановите Игру или не очистите её данные)</li><li>&#1052;&#1086;&#1076;&#1077;&#1083;&#1100; &#1091;&#1089;&#1090;&#1088;&#1086;&#1081;&#1089;&#1090;&#1074;&#1072;</li><li>&#1042;&#1077;&#1088;&#1089;&#1080;&#1103; &#1054;&#1057;</li><li>&#1042;&#1077;&#1088;&#1089;&#1080;&#1103; &#1087;&#1088;&#1080;&#1083;&#1086;&#1078;&#1077;&#1085;&#1080;&#1103;</li><li>&#1046;&#1091;&#1088;&#1085;&#1072;&#1083;&#1099; &#1086;&#1096;&#1080;&#1073;&#1086;&#1082;</li></ul>
 <p><strong>&#1051;&#1080;&#1095;&#1085;&#1072;&#1103; &#1080;&#1085;&#1092;&#1086;&#1088;&#1084;&#1072;&#1094;&#1080;&#1103; &#1085;&#1077; &#1089;&#1086;&#1073;&#1080;&#1088;&#1072;&#1077;&#1090;&#1089;&#1103;.</strong></p>
+<p>Чтобы мы могли воспроизвести сбой, к каждому отчёту также прилагаются некоторые игровые данные:</p>
+<ul>
+<li>Выбранный персонаж, лучшая волна и текущая волна</li>
+<li>Результат проверки сохранения (выглядело ли оно изменённым, несогласованным или нечитаемым)</li>
+<li>На сколько часов расходятся часы устройства — только если обнаружено расхождение</li>
+<li>Длительность зависания приложения — только если зависание обнаружено</li>
+<li>Короткий журнал последних игровых событий: начало волн, гибель и конец игры (с волной и счётом), потраченные в игре жёлуди (с суммами), смена языка, результаты загрузки и показа рекламы, состояние формы согласия, результаты проверки часов, вход в таблицу лидеров и сохранения</li>
+</ul>
+<p>Ничто из этого не содержит вашего имени, контактных данных или точного местоположения.</p>
 
 <h3>2.3 Google Analytics</h3>
 <ul><li>Анонимный ID экземпляра приложения (создаётся Firebase SDK)</li><li>&#1057;&#1086;&#1073;&#1099;&#1090;&#1080;&#1103; &#1087;&#1088;&#1080;&#1083;&#1086;&#1078;&#1077;&#1085;&#1080;&#1103;</li><li>&#1058;&#1080;&#1087; &#1091;&#1089;&#1090;&#1088;&#1086;&#1081;&#1089;&#1090;&#1074;&#1072;</li><li>&#1057;&#1090;&#1088;&#1072;&#1085;&#1072; &#1080; &#1103;&#1079;&#1099;&#1082;</li></ul>
 <p>Игра не отправляет собственных игровых событий.</p>
-<p>Сбор данных Analytics начинается только после завершения проверки согласия на рекламу (Google UMP), когда согласие получено или не требуется; до этого сбор данных Analytics отключён.</p>
-<p>Это действует при каждом запуске: при каждом старте Игра снова отключает сбор данных Analytics.</p>
+<p>Analytics включается только там, где закон не требует согласия на рекламу, то есть там, где проверка согласия Google (UMP) сообщает, что согласие не нужно (например, за пределами Европейской экономической зоны, Великобритании и Швейцарии).</p>
+<p>Там, где согласие обязательно, Analytics остаётся выключенным, что бы вы ни выбрали в форме; согласие на рекламу его не включает. При каждом запуске Игра снова выключает Analytics ещё до проверки согласия, поэтому оно никогда не переносится из предыдущей сессии.</p>
 
 <h3>2.4 Google Play Games Services (Таблица лидеров)</h3>
 <p>Если вы войдёте в аккаунт, Play Games Services может собирать:</p>
@@ -681,7 +747,7 @@ th { background: #f0f0f0; }
 <ul><li><strong>&#1056;&#1077;&#1082;&#1083;&#1072;&#1084;&#1072;:</strong> &#1055;&#1086;&#1082;&#1072;&#1079; &#1088;&#1077;&#1082;&#1083;&#1072;&#1084;&#1099;</li><li><strong>&#1040;&#1085;&#1072;&#1083;&#1080;&#1090;&#1080;&#1082;&#1072;:</strong> &#1059;&#1083;&#1091;&#1095;&#1096;&#1077;&#1085;&#1080;&#1077; &#1048;&#1075;&#1088;&#1099;</li><li><strong>&#1054;&#1090;&#1095;&#1105;&#1090;&#1099; &#1086;&#1073; &#1086;&#1096;&#1080;&#1073;&#1082;&#1072;&#1093;:</strong> &#1048;&#1089;&#1087;&#1088;&#1072;&#1074;&#1083;&#1077;&#1085;&#1080;&#1077; &#1089;&#1073;&#1086;&#1077;&#1074;</li></ul>
 
 <h2>4. &#1055;&#1077;&#1088;&#1089;&#1086;&#1085;&#1072;&#1083;&#1080;&#1079;&#1080;&#1088;&#1086;&#1074;&#1072;&#1085;&#1085;&#1072;&#1103; &#1074;&#1089;. &#1085;&#1077;&#1087;&#1077;&#1088;&#1089;&#1086;&#1085;&#1072;&#1083;&#1080;&#1079;&#1080;&#1088;&#1086;&#1074;&#1072;&#1085;&#1085;&#1072;&#1103; &#1088;&#1077;&#1082;&#1083;&#1072;&#1084;&#1072;</h2>
-<p>&#1045;&#1089;&#1083;&#1080; &#1074;&#1099; &#1085;&#1072;&#1093;&#1086;&#1076;&#1080;&#1090;&#1077;&#1089;&#1100; &#1074; &#1045;&#1074;&#1088;&#1086;&#1087;&#1077;&#1081;&#1089;&#1082;&#1086;&#1081; &#1101;&#1082;&#1086;&#1085;&#1086;&#1084;&#1080;&#1095;&#1077;&#1089;&#1082;&#1086;&#1081; &#1079;&#1086;&#1085;&#1077;, &#1042;&#1077;&#1083;&#1080;&#1082;&#1086;&#1073;&#1088;&#1080;&#1090;&#1072;&#1085;&#1080;&#1080; &#1080;&#1083;&#1080; &#1064;&#1074;&#1077;&#1081;&#1094;&#1072;&#1088;&#1080;&#1080;, &#1048;&#1075;&#1088;&#1072; &#1080;&#1089;&#1087;&#1086;&#1083;&#1100;&#1079;&#1091;&#1077;&#1090; Google User Messaging Platform (UMP), &#1095;&#1090;&#1086;&#1073;&#1099; &#1079;&#1072;&#1087;&#1088;&#1086;&#1089;&#1080;&#1090;&#1100; &#1074;&#1072;&#1096;&#1077; &#1089;&#1086;&#1075;&#1083;&#1072;&#1089;&#1080;&#1077; &#1085;&#1072; &#1088;&#1077;&#1082;&#1083;&#1072;&#1084;&#1091; &#1095;&#1077;&#1088;&#1077;&#1079; &#1092;&#1086;&#1088;&#1084;&#1091; IAB TCF v2.2 &#1087;&#1088;&#1080; &#1087;&#1077;&#1088;&#1074;&#1086;&#1084; &#1079;&#1072;&#1087;&#1091;&#1089;&#1082;&#1077;. &#1042;&#1099; &#1084;&#1086;&#1078;&#1077;&#1090;&#1077; &#1088;&#1072;&#1079;&#1088;&#1077;&#1096;&#1080;&#1090;&#1100; &#1080;&#1083;&#1080; &#1086;&#1090;&#1082;&#1083;&#1086;&#1085;&#1080;&#1090;&#1100; &#1087;&#1077;&#1088;&#1089;&#1086;&#1085;&#1072;&#1083;&#1080;&#1079;&#1080;&#1088;&#1086;&#1074;&#1072;&#1085;&#1085;&#1091;&#1102; &#1088;&#1077;&#1082;&#1083;&#1072;&#1084;&#1091;; &#1074;&#1072;&#1096; &#1074;&#1099;&#1073;&#1086;&#1088; &#1087;&#1077;&#1088;&#1077;&#1076;&#1072;&#1105;&#1090;&#1089;&#1103; &#1074; AdMob &#1074; &#1074;&#1080;&#1076;&#1077; &#1089;&#1090;&#1072;&#1085;&#1076;&#1072;&#1088;&#1090;&#1085;&#1086;&#1081; &#1089;&#1090;&#1088;&#1086;&#1082;&#1080; &#1089;&#1086;&#1075;&#1083;&#1072;&#1089;&#1080;&#1103; TCF. &#1048;&#1079;&#1084;&#1077;&#1085;&#1080;&#1090;&#1100; &#1077;&#1075;&#1086; &#1084;&#1086;&#1078;&#1085;&#1086; &#1074; &#1083;&#1102;&#1073;&#1086;&#1081; &#1084;&#1086;&#1084;&#1077;&#1085;&#1090; &#1074; &#1053;&#1072;&#1089;&#1090;&#1088;&#1086;&#1081;&#1082;&#1072;&#1093; > &#171;&#1053;&#1072;&#1089;&#1090;&#1088;&#1086;&#1081;&#1082;&#1080; &#1088;&#1077;&#1082;&#1083;&#1072;&#1084;&#1099;&#187;, &#1087;&#1088;&#1080; &#1101;&#1090;&#1086;&#1084; &#1086;&#1090;&#1082;&#1088;&#1099;&#1074;&#1072;&#1077;&#1090;&#1089;&#1103; &#1090;&#1072; &#1078;&#1077; &#1092;&#1086;&#1088;&#1084;&#1072;. &#1047;&#1072; &#1087;&#1088;&#1077;&#1076;&#1077;&#1083;&#1072;&#1084;&#1080; &#1101;&#1090;&#1080;&#1093; &#1088;&#1077;&#1075;&#1080;&#1086;&#1085;&#1086;&#1074; &#1087;&#1086; &#1091;&#1084;&#1086;&#1083;&#1095;&#1072;&#1085;&#1080;&#1102; &#1087;&#1086;&#1082;&#1072;&#1079;&#1099;&#1074;&#1072;&#1077;&#1090;&#1089;&#1103; &#1087;&#1077;&#1088;&#1089;&#1086;&#1085;&#1072;&#1083;&#1080;&#1079;&#1080;&#1088;&#1086;&#1074;&#1072;&#1085;&#1085;&#1072;&#1103; &#1088;&#1077;&#1082;&#1083;&#1072;&#1084;&#1072;, &#1086;&#1090;&#1082;&#1083;&#1102;&#1095;&#1080;&#1090;&#1100; &#1077;&#1105; &#1084;&#1086;&#1078;&#1085;&#1086; &#1074; &#1085;&#1072;&#1089;&#1090;&#1088;&#1086;&#1081;&#1082;&#1072;&#1093; &#1088;&#1077;&#1082;&#1083;&#1072;&#1084;&#1099; &#1091;&#1089;&#1090;&#1088;&#1086;&#1081;&#1089;&#1090;&#1074;&#1072; (Android: &#1053;&#1072;&#1089;&#1090;&#1088;&#1086;&#1081;&#1082;&#1080; > Google > &#1056;&#1077;&#1082;&#1083;&#1072;&#1084;&#1072;).</p>
+<p>&#1045;&#1089;&#1083;&#1080; &#1074;&#1099; &#1085;&#1072;&#1093;&#1086;&#1076;&#1080;&#1090;&#1077;&#1089;&#1100; &#1074; &#1045;&#1074;&#1088;&#1086;&#1087;&#1077;&#1081;&#1089;&#1082;&#1086;&#1081; &#1101;&#1082;&#1086;&#1085;&#1086;&#1084;&#1080;&#1095;&#1077;&#1089;&#1082;&#1086;&#1081; &#1079;&#1086;&#1085;&#1077;, &#1042;&#1077;&#1083;&#1080;&#1082;&#1086;&#1073;&#1088;&#1080;&#1090;&#1072;&#1085;&#1080;&#1080; &#1080;&#1083;&#1080; &#1064;&#1074;&#1077;&#1081;&#1094;&#1072;&#1088;&#1080;&#1080;, &#1048;&#1075;&#1088;&#1072; &#1080;&#1089;&#1087;&#1086;&#1083;&#1100;&#1079;&#1091;&#1077;&#1090; Google User Messaging Platform (UMP), &#1095;&#1090;&#1086;&#1073;&#1099; &#1079;&#1072;&#1087;&#1088;&#1086;&#1089;&#1080;&#1090;&#1100; &#1074;&#1072;&#1096;&#1077; &#1089;&#1086;&#1075;&#1083;&#1072;&#1089;&#1080;&#1077; &#1085;&#1072; &#1088;&#1077;&#1082;&#1083;&#1072;&#1084;&#1091; &#1095;&#1077;&#1088;&#1077;&#1079; &#1092;&#1086;&#1088;&#1084;&#1091; IAB TCF v2.2 &#1087;&#1088;&#1080; &#1087;&#1077;&#1088;&#1074;&#1086;&#1084; &#1079;&#1072;&#1087;&#1091;&#1089;&#1082;&#1077;. &#1042;&#1099; &#1084;&#1086;&#1078;&#1077;&#1090;&#1077; &#1088;&#1072;&#1079;&#1088;&#1077;&#1096;&#1080;&#1090;&#1100; &#1080;&#1083;&#1080; &#1086;&#1090;&#1082;&#1083;&#1086;&#1085;&#1080;&#1090;&#1100; &#1087;&#1077;&#1088;&#1089;&#1086;&#1085;&#1072;&#1083;&#1080;&#1079;&#1080;&#1088;&#1086;&#1074;&#1072;&#1085;&#1085;&#1091;&#1102; &#1088;&#1077;&#1082;&#1083;&#1072;&#1084;&#1091;; &#1074;&#1072;&#1096; &#1074;&#1099;&#1073;&#1086;&#1088; &#1087;&#1077;&#1088;&#1077;&#1076;&#1072;&#1105;&#1090;&#1089;&#1103; &#1074; AdMob &#1074; &#1074;&#1080;&#1076;&#1077; &#1089;&#1090;&#1072;&#1085;&#1076;&#1072;&#1088;&#1090;&#1085;&#1086;&#1081; &#1089;&#1090;&#1088;&#1086;&#1082;&#1080; &#1089;&#1086;&#1075;&#1083;&#1072;&#1089;&#1080;&#1103; TCF. &#1048;&#1079;&#1084;&#1077;&#1085;&#1080;&#1090;&#1100; &#1077;&#1075;&#1086; &#1084;&#1086;&#1078;&#1085;&#1086; &#1074; &#1083;&#1102;&#1073;&#1086;&#1081; &#1084;&#1086;&#1084;&#1077;&#1085;&#1090; &#1074; &#1053;&#1072;&#1089;&#1090;&#1088;&#1086;&#1081;&#1082;&#1072;&#1093; > &#171;&#1053;&#1072;&#1089;&#1090;&#1088;&#1086;&#1081;&#1082;&#1080; &#1088;&#1077;&#1082;&#1083;&#1072;&#1084;&#1099;&#187;, &#1087;&#1088;&#1080; &#1101;&#1090;&#1086;&#1084; &#1086;&#1090;&#1082;&#1088;&#1099;&#1074;&#1072;&#1077;&#1090;&#1089;&#1103; &#1090;&#1072; &#1078;&#1077; &#1092;&#1086;&#1088;&#1084;&#1072;. &#1047;&#1072; &#1087;&#1088;&#1077;&#1076;&#1077;&#1083;&#1072;&#1084;&#1080; &#1101;&#1090;&#1080;&#1093; &#1088;&#1077;&#1075;&#1080;&#1086;&#1085;&#1086;&#1074; &#1087;&#1086; &#1091;&#1084;&#1086;&#1083;&#1095;&#1072;&#1085;&#1080;&#1102; &#1087;&#1086;&#1082;&#1072;&#1079;&#1099;&#1074;&#1072;&#1077;&#1090;&#1089;&#1103; &#1087;&#1077;&#1088;&#1089;&#1086;&#1085;&#1072;&#1083;&#1080;&#1079;&#1080;&#1088;&#1086;&#1074;&#1072;&#1085;&#1085;&#1072;&#1103; &#1088;&#1077;&#1082;&#1083;&#1072;&#1084;&#1072;, &#1086;&#1090;&#1082;&#1083;&#1102;&#1095;&#1080;&#1090;&#1100; &#1077;&#1105; &#1084;&#1086;&#1078;&#1085;&#1086; &#1074; &#1085;&#1072;&#1089;&#1090;&#1088;&#1086;&#1081;&#1082;&#1072;&#1093; &#1088;&#1077;&#1082;&#1083;&#1072;&#1084;&#1099; &#1091;&#1089;&#1090;&#1088;&#1086;&#1081;&#1089;&#1090;&#1074;&#1072; (Android: &#1053;&#1072;&#1089;&#1090;&#1088;&#1086;&#1081;&#1082;&#1080; > Google > &#1056;&#1077;&#1082;&#1083;&#1072;&#1084;&#1072;). Ваш выбор в этой форме касается только рекламы: в этих регионах Google Analytics для Firebase остаётся выключенным при любом выбранном варианте (см. раздел 2.3).</p>
 
 <h2>5. Предложение оценить приложение</h2>
 <p>Игра может изредка предлагать оценить её в Google Play. Предложение вызывается только локальными игровыми событиями (число сессий, завершённых забегов и то, установил ли последний забег личный рекорд). Игра ничего не собирает и не передаёт в рамках этого предложения.</p>
@@ -744,14 +810,23 @@ th { background: #f0f0f0; }
 <ul><li>&#2337;&#2367;&#2357;&#2366;&#2311;&#2360; &#2357;&#2367;&#2332;&#2381;&#2334;&#2366;&#2346;&#2344; ID</li><li>IP &#2346;&#2340;&#2366;</li><li>&#2337;&#2367;&#2357;&#2366;&#2311;&#2360; &#2332;&#2366;&#2344;&#2325;&#2366;&#2352;&#2368;</li><li>&#2309;&#2344;&#2369;&#2350;&#2366;&#2344;&#2367;&#2340; &#2360;&#2381;&#2341;&#2366;&#2344;</li><li>&#2313;&#2346;&#2351;&#2379;&#2327; &#2337;&#2375;&#2335;&#2366;</li></ul>
 
 <h3>2.2 Firebase Crashlytics</h3>
-<ul><li>&#2309;&#2344;&#2366;&#2350; &#2360;&#2340;&#2381;&#2352; ID</li><li>&#2337;&#2367;&#2357;&#2366;&#2311;&#2360; &#2350;&#2377;&#2337;&#2354;</li><li>OS &#2360;&#2306;&#2360;&#2381;&#2325;&#2352;&#2339;</li><li>&#2319;&#2346;&#2381;&#2346; &#2360;&#2306;&#2360;&#2381;&#2325;&#2352;&#2339;</li><li>&#2340;&#2381;&#2352;&#2369;&#2335;&#2367; &#2354;&#2377;&#2327;</li></ul>
+<ul><li>अनाम सत्र ID (यादृच्छिक, हर लॉन्च पर नया बनता है; किसी पहचान से जुड़ा नहीं)</li><li>Firebase इंस्टॉलेशन ID (Firebase द्वारा बनाया गया ऐप-इंस्टेंस पहचानकर्ता; यह तब तक वही रहता है जब तक आप गेम को दोबारा इंस्टॉल न करें या उसका डेटा साफ़ न करें)</li><li>&#2337;&#2367;&#2357;&#2366;&#2311;&#2360; &#2350;&#2377;&#2337;&#2354;</li><li>OS &#2360;&#2306;&#2360;&#2381;&#2325;&#2352;&#2339;</li><li>&#2319;&#2346;&#2381;&#2346; &#2360;&#2306;&#2360;&#2381;&#2325;&#2352;&#2339;</li><li>&#2340;&#2381;&#2352;&#2369;&#2335;&#2367; &#2354;&#2377;&#2327;</li></ul>
 <p><strong>&#2325;&#2379;&#2312; &#2357;&#2381;&#2351;&#2325;&#2381;&#2340;&#2367;&#2327;&#2340; &#2346;&#2361;&#2330;&#2366;&#2344; &#2351;&#2379;&#2327;&#2381;&#2351; &#2332;&#2366;&#2344;&#2325;&#2366;&#2352;&#2368; &#2319;&#2325;&#2340;&#2381;&#2352; &#2344;&#2361;&#2368;&#2306; &#2325;&#2368; &#2332;&#2366;&#2340;&#2368;&#2404;</strong></p>
+<p>क्रैश को दोबारा जाँचने में हमारी मदद के लिए, हर रिपोर्ट के साथ गेम की कुछ जानकारी भी जाती है:</p>
+<ul>
+<li>चुना गया कैरेक्टर, सबसे अच्छी वेव और मौजूदा वेव</li>
+<li>सेव फ़ाइल जाँच का परिणाम (सेव बदली हुई, असंगत या अपठनीय लगी या नहीं)</li>
+<li>डिवाइस की घड़ी कितने घंटे आगे-पीछे थी — केवल तब जब घड़ी में अंतर पाया जाए</li>
+<li>ऐप कितनी देर अटका रहा — केवल तब जब अटकना पाया जाए</li>
+<li>हाल की गेम घटनाओं का एक छोटा लॉग: शुरू हुई वेव, मौतें और गेम ओवर (वेव और स्कोर के साथ), गेम में खर्च किए गए एकोर्न (राशि के साथ), भाषा बदलना, विज्ञापन लोड होने और दिखने के परिणाम, सहमति फ़ॉर्म की स्थिति, घड़ी जाँच के परिणाम, लीडरबोर्ड साइन-इन और सेव से जुड़ी घटनाएँ</li>
+</ul>
+<p>इनमें से किसी में भी आपका नाम, संपर्क विवरण या सटीक स्थान नहीं होता।</p>
 
 <h3>2.3 Google Analytics</h3>
 <ul><li>अनाम ऐप-इंस्टेंस ID (Firebase SDK द्वारा बनाया गया)</li><li>&#2319;&#2346;&#2381;&#2346; &#2311;&#2357;&#2375;&#2306;&#2335;</li><li>&#2337;&#2367;&#2357;&#2366;&#2311;&#2360; &#2346;&#2381;&#2352;&#2325;&#2366;&#2352;</li><li>&#2342;&#2375;&#2358; &#2324;&#2352; &#2349;&#2366;&#2359;&#2366;</li></ul>
 <p>गेम कोई कस्टम गेमप्ले इवेंट नहीं भेजता।</p>
-<p>Analytics डेटा संग्रह तभी शुरू होता है जब विज्ञापन-सहमति जाँच (Google UMP) सहमति मिलने या सहमति आवश्यक न होने के साथ पूरी हो जाती है; उससे पहले Analytics डेटा संग्रह बंद रहता है।</p>
-<p>यह हर लॉन्च पर लागू होता है: गेम हर बार शुरू होने पर Analytics डेटा संग्रह को फिर से बंद कर देता है।</p>
+<p>Analytics केवल वहीं चालू होता है जहाँ कानून विज्ञापन सहमति की माँग नहीं करता, यानी जहाँ Google की सहमति जाँच (UMP) बताती है कि सहमति की ज़रूरत नहीं है (उदाहरण के लिए यूरोपीय आर्थिक क्षेत्र, यूनाइटेड किंगडम और स्विट्ज़रलैंड के बाहर)।</p>
+<p>जहाँ सहमति आवश्यक है, वहाँ आप सहमति फ़ॉर्म पर जो भी चुनें, Analytics बंद ही रहता है; विज्ञापन सहमति स्वीकार करने से यह चालू नहीं होता। हर लॉन्च पर गेम सहमति जाँच से पहले Analytics को फिर से बंद कर देता है, इसलिए यह कभी पिछले सत्र से आगे नहीं आता।</p>
 
 <h3>2.4 Google Play Games Services (लीडरबोर्ड)</h3>
 <p>यदि आप साइन इन करते हैं, तो Play Games Services एकत्र कर सकती है:</p>
@@ -768,7 +843,7 @@ th { background: #f0f0f0; }
 </ul>
 
 <h2>4. वैयक्तिकृत बनाम गैर-वैयक्तिकृत विज्ञापन</h2>
-<p>यदि आप यूरोपीय आर्थिक क्षेत्र, यूनाइटेड किंगडम या स्विट्ज़रलैंड में हैं, तो गेम पहली बार शुरू होने पर Google के User Messaging Platform (UMP) के माध्यम से IAB TCF v2.2 सहमति फ़ॉर्म द्वारा आपकी विज्ञापन सहमति माँगता है। आप वैयक्तिकृत विज्ञापन की अनुमति दे सकते हैं या अस्वीकार कर सकते हैं; आपकी पसंद एक मानक TCF सहमति स्ट्रिंग के रूप में AdMob को भेजी जाती है। आप इसे किसी भी समय सेटिंग्स > "विज्ञापन प्राथमिकताएँ" में बदल सकते हैं, जिससे वही फ़ॉर्म दोबारा खुलता है। इन क्षेत्रों के बाहर, वैयक्तिकृत विज्ञापन डिफ़ॉल्ट रूप से दिखाए जाते हैं और आप अपने डिवाइस की विज्ञापन सेटिंग्स में इससे बाहर निकल सकते हैं (Android: सेटिंग्स > Google > विज्ञापन)।</p>
+<p>यदि आप यूरोपीय आर्थिक क्षेत्र, यूनाइटेड किंगडम या स्विट्ज़रलैंड में हैं, तो गेम पहली बार शुरू होने पर Google के User Messaging Platform (UMP) के माध्यम से IAB TCF v2.2 सहमति फ़ॉर्म द्वारा आपकी विज्ञापन सहमति माँगता है। आप वैयक्तिकृत विज्ञापन की अनुमति दे सकते हैं या अस्वीकार कर सकते हैं; आपकी पसंद एक मानक TCF सहमति स्ट्रिंग के रूप में AdMob को भेजी जाती है। आप इसे किसी भी समय सेटिंग्स > "विज्ञापन प्राथमिकताएँ" में बदल सकते हैं, जिससे वही फ़ॉर्म दोबारा खुलता है। इन क्षेत्रों के बाहर, वैयक्तिकृत विज्ञापन डिफ़ॉल्ट रूप से दिखाए जाते हैं और आप अपने डिवाइस की विज्ञापन सेटिंग्स में इससे बाहर निकल सकते हैं (Android: सेटिंग्स > Google > विज्ञापन)। इस फ़ॉर्म पर आपकी पसंद केवल विज्ञापनों पर लागू होती है: इन क्षेत्रों में आप कोई भी विकल्प चुनें, Firebase के लिए Google Analytics बंद ही रहता है (अनुभाग 2.3 देखें)।</p>
 
 <h2>5. स्टोर रेटिंग अनुरोध</h2>
 <p>गेम कभी-कभी आपको Google Play पर इसे रेट करने के लिए आमंत्रित कर सकता है। यह आमंत्रण केवल स्थानीय गेमप्ले मील के पत्थर से शुरू होता है (खेले गए सत्र, पूरे किए गए रन, और क्या आपके पिछले रन ने व्यक्तिगत रिकॉर्ड बनाया)। गेम इस संकेत के हिस्से के रूप में कुछ भी एकत्र या प्रसारित नहीं करता।</p>
@@ -836,14 +911,23 @@ th { background: #f0f0f0; }
 <ul><li>&#1605;&#1593;&#1585;&#1601; &#1575;&#1604;&#1573;&#1593;&#1604;&#1575;&#1606;&#1575;&#1578;</li><li>&#1593;&#1606;&#1608;&#1575;&#1606; IP</li><li>&#1605;&#1593;&#1604;&#1608;&#1605;&#1575;&#1578; &#1575;&#1604;&#1580;&#1607;&#1575;&#1586;</li><li>&#1575;&#1604;&#1605;&#1608;&#1602;&#1593; &#1575;&#1604;&#1578;&#1602;&#1585;&#1610;&#1576;&#1610;</li><li>&#1576;&#1610;&#1575;&#1606;&#1575;&#1578; &#1575;&#1604;&#1575;&#1587;&#1578;&#1582;&#1583;&#1575;&#1605;</li></ul>
 
 <h3>2.2 Firebase Crashlytics</h3>
-<ul><li>&#1605;&#1593;&#1585;&#1601; &#1580;&#1604;&#1587;&#1577; &#1605;&#1580;&#1607;&#1608;&#1604;</li><li>&#1591;&#1585;&#1575;&#1586; &#1575;&#1604;&#1580;&#1607;&#1575;&#1586;</li><li>&#1573;&#1589;&#1583;&#1575;&#1585; &#1575;&#1604;&#1606;&#1592;&#1575;&#1605;</li><li>&#1573;&#1589;&#1583;&#1575;&#1585; &#1575;&#1604;&#1578;&#1591;&#1576;&#1610;&#1602;</li><li>&#1587;&#1580;&#1604;&#1575;&#1578; &#1575;&#1604;&#1571;&#1582;&#1591;&#1575;&#1569;</li></ul>
+<ul><li>معرّف جلسة مجهول (عشوائي، يُنشأ من جديد عند كل تشغيل، وغير مرتبط بأي هوية)</li><li>معرّف تثبيت Firebase (معرّف لنسخة التطبيق تنشئه Firebase، ويبقى كما هو إلى أن تعيد تثبيت اللعبة أو تمسح بياناتها)</li><li>&#1591;&#1585;&#1575;&#1586; &#1575;&#1604;&#1580;&#1607;&#1575;&#1586;</li><li>&#1573;&#1589;&#1583;&#1575;&#1585; &#1575;&#1604;&#1606;&#1592;&#1575;&#1605;</li><li>&#1573;&#1589;&#1583;&#1575;&#1585; &#1575;&#1604;&#1578;&#1591;&#1576;&#1610;&#1602;</li><li>&#1587;&#1580;&#1604;&#1575;&#1578; &#1575;&#1604;&#1571;&#1582;&#1591;&#1575;&#1569;</li></ul>
 <p><strong>&#1604;&#1575; &#1610;&#1578;&#1605; &#1580;&#1605;&#1593; &#1571;&#1610; &#1605;&#1593;&#1604;&#1608;&#1605;&#1575;&#1578; &#1588;&#1582;&#1589;&#1610;&#1577;.</strong></p>
+<p>لمساعدتنا على إعادة إنتاج العطل، يتضمن كل تقرير أيضًا بعض بيانات اللعبة:</p>
+<ul>
+<li>الشخصية المختارة وأفضل موجة والموجة الحالية</li>
+<li>نتيجة فحص ملف الحفظ (هل بدا معدَّلًا أو غير متسق أو غير قابل للقراءة)</li>
+<li>عدد الساعات التي انحرفت بها ساعة الجهاز، فقط عند اكتشاف عدم تطابق في الساعة</li>
+<li>مدة تجمّد التطبيق، فقط عند اكتشاف تجمّد</li>
+<li>سجل قصير لأحداث اللعب الأخيرة: بدء الموجات، والموت ونهاية اللعبة (مع الموجة والنتيجة)، والبلوط المُنفَق داخل اللعبة (مع الكميات)، وتغيير اللغة، ونتائج تحميل الإعلانات وعرضها، وحالة نموذج الموافقة، ونتائج فحص الساعة، وتسجيل الدخول إلى لوحة الصدارة وأحداث الحفظ</li>
+</ul>
+<p>لا يحتوي أي من ذلك على اسمك أو بيانات الاتصال بك أو موقعك الدقيق.</p>
 
 <h3>2.3 Google Analytics</h3>
 <ul><li>معرف مثيل تطبيق مجهول (تنشئه حزمة Firebase SDK)</li><li>&#1571;&#1581;&#1583;&#1575;&#1579; &#1575;&#1604;&#1578;&#1591;&#1576;&#1610;&#1602;</li><li>&#1606;&#1608;&#1593; &#1575;&#1604;&#1580;&#1607;&#1575;&#1586;</li><li>&#1575;&#1604;&#1576;&#1604;&#1583; &#1608;&#1575;&#1604;&#1604;&#1594;&#1577;</li></ul>
 <p>لا ترسل اللعبة أي أحداث لعب مخصصة.</p>
-<p>لا يبدأ جمع بيانات Analytics إلا بعد اكتمال التحقق من موافقة الإعلانات (Google UMP) مع الحصول على الموافقة أو عدم الحاجة إليها؛ وقبل ذلك يكون جمع بيانات Analytics متوقفًا.</p>
-<p>ينطبق هذا عند كل تشغيل: توقف اللعبة جمع بيانات Analytics من جديد في كل مرة تبدأ فيها.</p>
+<p>لا يُفعَّل Analytics إلا حيث لا يشترط القانون الموافقة على الإعلانات، أي حيث يفيد فحص الموافقة من Google (UMP) بأن الموافقة غير مطلوبة (مثلًا خارج المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا).</p>
+<p>وحيث تكون الموافقة مطلوبة، يبقى Analytics متوقفًا أيًّا كان اختيارك في نموذج الموافقة؛ فقبول الموافقة على الإعلانات لا يشغّله. وعند كل تشغيل، توقف اللعبة Analytics من جديد قبل فحص الموافقة، فلا ينتقل أبدًا من جلسة سابقة.</p>
 
 <h3>2.4 Google Play Games Services (لوحة الصدارة)</h3>
 <p>إذا سجّلت الدخول، فقد تجمع خدمات Play Games ما يلي:</p>
@@ -860,7 +944,7 @@ th { background: #f0f0f0; }
 </ul>
 
 <h2>4. الإعلانات المخصصة مقابل غير المخصصة</h2>
-<p>إذا كنت في المنطقة الاقتصادية الأوروبية أو المملكة المتحدة أو سويسرا، تستخدم اللعبة منصة User Messaging Platform (UMP) من Google لطلب موافقتك على الإعلانات عبر نموذج موافقة متوافق مع IAB TCF v2.2 عند التشغيل الأول. يمكنك السماح بالإعلانات المخصصة أو رفضها؛ ويُمرَّر اختيارك إلى AdMob كسلسلة موافقة TCF قياسية. يمكنك تغييره في أي وقت من الإعدادات > "تفضيلات الإعلانات"، وهو ما يعيد فتح النموذج نفسه. خارج هذه المناطق، تُعرض الإعلانات المخصصة افتراضياً ويمكنك إلغاء الاشتراك فيها من إعدادات الإعلانات في جهازك (Android: الإعدادات > Google > الإعلانات).</p>
+<p>إذا كنت في المنطقة الاقتصادية الأوروبية أو المملكة المتحدة أو سويسرا، تستخدم اللعبة منصة User Messaging Platform (UMP) من Google لطلب موافقتك على الإعلانات عبر نموذج موافقة متوافق مع IAB TCF v2.2 عند التشغيل الأول. يمكنك السماح بالإعلانات المخصصة أو رفضها؛ ويُمرَّر اختيارك إلى AdMob كسلسلة موافقة TCF قياسية. يمكنك تغييره في أي وقت من الإعدادات > "تفضيلات الإعلانات"، وهو ما يعيد فتح النموذج نفسه. خارج هذه المناطق، تُعرض الإعلانات المخصصة افتراضياً ويمكنك إلغاء الاشتراك فيها من إعدادات الإعلانات في جهازك (Android: الإعدادات > Google > الإعلانات). اختيارك في هذا النموذج يخص الإعلانات فقط: ففي هذه المناطق يبقى Google Analytics لـ Firebase متوقفًا أيًّا كان الخيار الذي تختاره (راجع القسم 2.3).</p>
 
 <h2>5. طلب تقييم المتجر</h2>
 <p>قد تدعوك اللعبة من حين لآخر لتقييمها على Google Play. تُطلق الدعوة بناءً على إنجازات اللعب المحلية فقط (عدد الجلسات، والجولات المكتملة، وما إذا كانت جولتك الأخيرة قد حققت رقماً شخصياً قياسياً). لا تجمع اللعبة ولا ترسل أي شيء كجزء من هذه الرسالة.</p>
@@ -928,14 +1012,23 @@ th { background: #f0f0f0; }
 <ul><li>&#24195;&#21578;ID</li><li>IP&#12450;&#12489;&#12524;&#12473;</li><li>&#12487;&#12496;&#12452;&#12473;&#24773;&#22577;</li><li>&#12362;&#12362;&#12424;&#12381;&#12398;&#20301;&#32622;</li><li>&#20351;&#29992;&#12487;&#12540;&#12479;</li></ul>
 
 <h3>2.2 Firebase Crashlytics</h3>
-<ul><li>&#21311;&#21517;&#12475;&#12483;&#12471;&#12519;&#12531;ID</li><li>&#12487;&#12496;&#12452;&#12473;&#12514;&#12487;&#12523;</li><li>OS&#12496;&#12540;&#12472;&#12519;&#12531;</li><li>&#12450;&#12503;&#12522;&#12496;&#12540;&#12472;&#12519;&#12531;</li><li>&#12456;&#12521;&#12540;&#12525;&#12464;</li></ul>
+<ul><li>匿名セッションID（ランダムで、起動のたびに新しく作成されます。個人とは結び付きません）</li><li>Firebase インストールID（Firebase が作成するアプリインスタンスの識別子です。本ゲームを再インストールするか、データを消去するまで変わりません）</li><li>&#12487;&#12496;&#12452;&#12473;&#12514;&#12487;&#12523;</li><li>OS&#12496;&#12540;&#12472;&#12519;&#12531;</li><li>&#12450;&#12503;&#12522;&#12496;&#12540;&#12472;&#12519;&#12531;</li><li>&#12456;&#12521;&#12540;&#12525;&#12464;</li></ul>
 <p><strong>&#20491;&#20154;&#12434;&#29305;&#23450;&#12391;&#12365;&#12427;&#24773;&#22577;&#12399;&#21454;&#38598;&#12375;&#12414;&#12379;&#12435;&#12290;</strong></p>
+<p>クラッシュの再現に役立てるため、各レポートには次のゲーム情報も含まれます：</p>
+<ul>
+<li>選択中のキャラクター、最高ウェーブ、現在のウェーブ</li>
+<li>セーブデータの検査結果（改変・不整合・読み込み不能の疑いがあるかどうか）</li>
+<li>端末の時計のずれ（時間単位）。時計のずれを検出した場合のみ</li>
+<li>アプリがフリーズした時間。フリーズを検出した場合のみ</li>
+<li>最近のゲーム内イベントの短いログ：ウェーブ開始、死亡とゲームオーバー（ウェーブとスコア付き）、ゲーム内で使ったどんぐり（数量付き）、言語の変更、広告の読み込み・表示結果、同意フォームの状態、時計チェックの結果、リーダーボードへのサインイン、セーブ関連のイベント</li>
+</ul>
+<p>これらには、お名前、連絡先、正確な位置情報は一切含まれません。</p>
 
 <h3>2.3 Google Analytics</h3>
 <ul><li>匿名のアプリインスタンスID（Firebase SDK が生成）</li><li>&#12450;&#12503;&#12522;&#12452;&#12505;&#12531;&#12488;</li><li>&#12487;&#12496;&#12452;&#12473;&#12479;&#12452;&#12503;</li><li>&#22269;&#12392;&#35328;&#35486;</li></ul>
 <p>本ゲームは独自のゲームプレイイベントを送信しません。</p>
-<p>Analytics のデータ収集は、広告の同意確認（Google UMP）が完了し、同意が得られたか同意が不要と判定された後にのみ開始されます。それまでは Analytics のデータ収集はオフです。</p>
-<p>これは起動のたびに適用されます。本ゲームは起動するたびに Analytics のデータ収集をいったんオフに戻します。</p>
+<p>Analytics は、法律上広告の同意が不要な場合にのみ有効になります。つまり、Google の同意確認（UMP）で同意が不要と判定された場合です（例：欧州経済領域、英国、スイス以外の地域）。</p>
+<p>同意が必要な地域では、同意フォームで何を選んでも Analytics はオフのままです。広告への同意を承諾しても Analytics はオンになりません。本ゲームは起動のたびに、同意を確認する前に Analytics をいったんオフに戻すため、前回のセッションの状態が引き継がれることはありません。</p>
 
 <h3>2.4 Google Play Games Services（リーダーボード）</h3>
 <p>サインインした場合、Play Games Servicesは以下を収集することがあります:</p>
@@ -952,7 +1045,7 @@ th { background: #f0f0f0; }
 </ul>
 
 <h2>4. パーソナライズ広告と非パーソナライズ広告</h2>
-<p>欧州経済領域（EEA）、英国、またはスイスにお住まいの場合、本ゲームは初回起動時に Google の User Messaging Platform（UMP）を使用し、IAB TCF v2.2 に準拠した同意フォームで広告に関する同意をお伺いします。パーソナライズ広告を許可することも拒否することもでき、お客様の選択は標準的な TCF 同意文字列として AdMob に渡されます。この選択は、設定 > 「広告設定」からいつでも変更でき、同じフォームが再び表示されます。これらの地域以外では、パーソナライズ広告が既定で表示されます。端末の広告設定からオプトアウトできます（Android：設定 > Google > 広告）。</p>
+<p>欧州経済領域（EEA）、英国、またはスイスにお住まいの場合、本ゲームは初回起動時に Google の User Messaging Platform（UMP）を使用し、IAB TCF v2.2 に準拠した同意フォームで広告に関する同意をお伺いします。パーソナライズ広告を許可することも拒否することもでき、お客様の選択は標準的な TCF 同意文字列として AdMob に渡されます。この選択は、設定 > 「広告設定」からいつでも変更でき、同じフォームが再び表示されます。これらの地域以外では、パーソナライズ広告が既定で表示されます。端末の広告設定からオプトアウトできます（Android：設定 > Google > 広告）。このフォームでの選択は広告にのみ適用されます。これらの地域では、どの選択肢を選んでも Google Analytics for Firebase はオフのままです（2.3 項を参照）。</p>
 
 <h2>5. ストア評価のお願い</h2>
 <p>本ゲームは、Google Play での評価をお願いすることがあります。この案内は端末内のプレイ実績（プレイしたセッション数、完了したラン数、直近のランが自己記録を更新したかどうか）のみによって表示されます。本ゲームはこの案内に関して何も収集せず、送信もしません。</p>
@@ -1020,14 +1113,23 @@ th { background: #f0f0f0; }
 <ul><li>ID qu&#7843;ng c&#225;o</li><li>&#272;&#7883;a ch&#7881; IP</li><li>Th&#244;ng tin thi&#7871;t b&#7883;</li><li>V&#7883; tr&#237; g&#7847;n &#273;&#250;ng</li><li>D&#7919; li&#7879;u s&#7917; d&#7909;ng</li></ul>
 
 <h3>2.2 Firebase Crashlytics</h3>
-<ul><li>ID phi&#234;n &#7849;n danh</li><li>Model thi&#7871;t b&#7883;</li><li>Phi&#234;n b&#7843;n H&#272;H</li><li>Phi&#234;n b&#7843;n &#7913;ng d&#7909;ng</li><li>Nh&#7853;t k&#253; l&#7895;i</li></ul>
+<ul><li>ID phiên ẩn danh (ngẫu nhiên, được tạo mới mỗi lần mở; không gắn với danh tính nào)</li><li>ID cài đặt Firebase (mã nhận dạng phiên bản ứng dụng do Firebase tạo; giữ nguyên cho đến khi bạn cài lại Trò chơi hoặc xóa dữ liệu của nó)</li><li>Model thi&#7871;t b&#7883;</li><li>Phi&#234;n b&#7843;n H&#272;H</li><li>Phi&#234;n b&#7843;n &#7913;ng d&#7909;ng</li><li>Nh&#7853;t k&#253; l&#7895;i</li></ul>
 <p><strong>Kh&#244;ng thu th&#7853;p th&#244;ng tin c&#225; nh&#226;n.</strong></p>
+<p>Để giúp chúng tôi tái hiện sự cố, mỗi báo cáo cũng kèm theo một vài thông tin trong trò chơi:</p>
+<ul>
+<li>Nhân vật đang chọn, đợt tốt nhất và đợt hiện tại</li>
+<li>Kết quả kiểm tra tệp lưu (tệp lưu có vẻ bị chỉnh sửa, không nhất quán hay không đọc được)</li>
+<li>Đồng hồ thiết bị lệch bao nhiêu giờ, chỉ khi phát hiện đồng hồ bị lệch</li>
+<li>Ứng dụng bị treo bao lâu, chỉ khi phát hiện bị treo</li>
+<li>Nhật ký ngắn về các sự kiện gần đây trong trò chơi: đợt bắt đầu, lần thua và kết thúc ván (kèm đợt và điểm), số hạt đã tiêu trong trò chơi (kèm số lượng), thay đổi ngôn ngữ, kết quả tải và hiển thị quảng cáo, trạng thái biểu mẫu đồng ý, kết quả kiểm tra đồng hồ, đăng nhập bảng xếp hạng và các lần lưu</li>
+</ul>
+<p>Không thông tin nào trong số này chứa tên, thông tin liên hệ hay vị trí chính xác của bạn.</p>
 
 <h3>2.3 Google Analytics</h3>
 <ul><li>ID phiên bản ứng dụng ẩn danh (do Firebase SDK tạo)</li><li>S&#7921; ki&#7879;n &#7913;ng d&#7909;ng</li><li>Lo&#7841;i thi&#7871;t b&#7883;</li><li>Qu&#7889;c gia v&#224; ng&#244;n ng&#7919;</li></ul>
 <p>Trò chơi không gửi bất kỳ sự kiện chơi game tùy chỉnh nào.</p>
-<p>Việc thu thập dữ liệu Analytics chỉ bắt đầu sau khi bước kiểm tra sự đồng ý quảng cáo (Google UMP) hoàn tất với sự đồng ý đã được cấp hoặc không bắt buộc; trước đó, việc thu thập Analytics bị tắt.</p>
-<p>Điều này áp dụng ở mỗi lần mở: Trò chơi tắt lại việc thu thập dữ liệu Analytics mỗi khi khởi động.</p>
+<p>Analytics chỉ được bật ở những nơi luật pháp không yêu cầu sự đồng ý cho quảng cáo, tức là nơi bước kiểm tra sự đồng ý của Google (UMP) cho biết không cần đồng ý (ví dụ bên ngoài Khu vực Kinh tế Châu Âu, Vương quốc Anh và Thụy Sĩ).</p>
+<p>Ở nơi bắt buộc phải có sự đồng ý, Analytics luôn tắt dù bạn chọn gì trên biểu mẫu; chấp nhận đồng ý quảng cáo không bật nó lên. Mỗi lần mở, Trò chơi tắt lại Analytics trước khi kiểm tra sự đồng ý, nên trạng thái này không bao giờ được giữ lại từ phiên trước.</p>
 
 <h3>2.4 Google Play Games Services (Bảng xếp hạng)</h3>
 <p>Nếu bạn đăng nhập, Play Games Services có thể thu thập:</p>
@@ -1044,7 +1146,7 @@ th { background: #f0f0f0; }
 </ul>
 
 <h2>4. Quảng cáo cá nhân hóa và không cá nhân hóa</h2>
-<p>Nếu bạn ở Khu vực Kinh tế Châu Âu, Vương quốc Anh hoặc Thụy Sĩ, Trò chơi sử dụng User Messaging Platform (UMP) của Google để xin sự đồng ý về quảng cáo của bạn thông qua biểu mẫu đồng ý IAB TCF v2.2 khi khởi động lần đầu. Bạn có thể cho phép hoặc từ chối quảng cáo cá nhân hóa; lựa chọn của bạn được chuyển tới AdMob dưới dạng chuỗi đồng ý TCF tiêu chuẩn. Bạn có thể thay đổi lựa chọn bất cứ lúc nào trong Cài đặt > "Tùy chọn quảng cáo", mục này sẽ mở lại cùng biểu mẫu đó. Ngoài các khu vực này, quảng cáo cá nhân hóa được hiển thị theo mặc định và bạn có thể từ chối trong cài đặt quảng cáo của thiết bị (Android: Cài đặt > Google > Quảng cáo).</p>
+<p>Nếu bạn ở Khu vực Kinh tế Châu Âu, Vương quốc Anh hoặc Thụy Sĩ, Trò chơi sử dụng User Messaging Platform (UMP) của Google để xin sự đồng ý về quảng cáo của bạn thông qua biểu mẫu đồng ý IAB TCF v2.2 khi khởi động lần đầu. Bạn có thể cho phép hoặc từ chối quảng cáo cá nhân hóa; lựa chọn của bạn được chuyển tới AdMob dưới dạng chuỗi đồng ý TCF tiêu chuẩn. Bạn có thể thay đổi lựa chọn bất cứ lúc nào trong Cài đặt > "Tùy chọn quảng cáo", mục này sẽ mở lại cùng biểu mẫu đó. Ngoài các khu vực này, quảng cáo cá nhân hóa được hiển thị theo mặc định và bạn có thể từ chối trong cài đặt quảng cáo của thiết bị (Android: Cài đặt > Google > Quảng cáo). Lựa chọn của bạn trên biểu mẫu này chỉ áp dụng cho quảng cáo: ở các khu vực này, Google Analytics cho Firebase luôn tắt dù bạn chọn tùy chọn nào (xem mục 2.3).</p>
 
 <h2>5. Lời mời đánh giá trên cửa hàng</h2>
 <p>Trò chơi thỉnh thoảng có thể mời bạn đánh giá trên Google Play. Lời mời chỉ được kích hoạt bởi các mốc chơi trên máy (số phiên đã chơi, số lượt chơi hoàn tất, và lượt chơi gần nhất có lập kỷ lục cá nhân hay không). Trò chơi không thu thập và không truyền đi bất cứ điều gì trong lời mời này.</p>
@@ -1112,14 +1214,23 @@ th { background: #f0f0f0; }
 <ul><li>ID iklan perangkat</li><li>Alamat IP</li><li>Informasi perangkat</li><li>Lokasi perkiraan</li><li>Data penggunaan</li></ul>
 
 <h3>2.2 Firebase Crashlytics</h3>
-<ul><li>ID sesi anonim</li><li>Model perangkat</li><li>Versi OS</li><li>Versi aplikasi</li><li>Log error</li></ul>
+<ul><li>ID sesi anonim (acak, dibuat baru setiap kali dibuka; tidak terkait dengan identitas apa pun)</li><li>ID penginstalan Firebase (pengenal instans aplikasi yang dibuat oleh Firebase; tetap sama sampai Anda menginstal ulang Game atau menghapus datanya)</li><li>Model perangkat</li><li>Versi OS</li><li>Versi aplikasi</li><li>Log error</li></ul>
 <p><strong>Tidak ada informasi pribadi yang dikumpulkan.</strong></p>
+<p>Untuk membantu kami mereproduksi kerusakan, setiap laporan juga menyertakan beberapa data game:</p>
+<ul>
+<li>Karakter yang dipilih, gelombang terbaik, dan gelombang saat ini</li>
+<li>Hasil pemeriksaan file simpanan (apakah simpanan tampak diubah, tidak konsisten, atau tidak terbaca)</li>
+<li>Selisih jam perangkat dalam hitungan jam, hanya jika terdeteksi ketidakcocokan jam</li>
+<li>Berapa lama aplikasi macet, hanya jika terdeteksi macet</li>
+<li>Log singkat peristiwa game terbaru: gelombang dimulai, kematian dan game over (dengan gelombang dan skor), acorn yang dibelanjakan di dalam game (dengan jumlahnya), perubahan bahasa, hasil pemuatan dan penayangan iklan, status formulir persetujuan, hasil pemeriksaan jam, login papan peringkat, dan penyimpanan</li>
+</ul>
+<p>Tidak satu pun berisi nama, detail kontak, atau lokasi persis Anda.</p>
 
 <h3>2.3 Google Analytics</h3>
 <ul><li>ID instans aplikasi anonim (dibuat oleh Firebase SDK)</li><li>Event aplikasi</li><li>Tipe perangkat</li><li>Negara dan bahasa</li></ul>
 <p>Game tidak mengirim event gameplay khusus apa pun.</p>
-<p>Pengumpulan data Analytics baru dimulai setelah pemeriksaan persetujuan iklan (Google UMP) selesai dengan persetujuan diberikan atau tidak diperlukan; sebelum itu, pengumpulan data Analytics dinonaktifkan.</p>
-<p>Ini berlaku setiap kali dibuka: Game menonaktifkan kembali pengumpulan data Analytics setiap kali dimulai.</p>
+<p>Analytics hanya diaktifkan di tempat yang hukumnya tidak mewajibkan persetujuan iklan, yaitu ketika pemeriksaan persetujuan Google (UMP) menyatakan persetujuan tidak diperlukan (misalnya di luar Wilayah Ekonomi Eropa, Inggris Raya, dan Swiss).</p>
+<p>Di tempat yang mewajibkan persetujuan, Analytics tetap nonaktif apa pun pilihan Anda di formulir; menerima persetujuan iklan tidak mengaktifkannya. Setiap kali dibuka, Game menonaktifkan kembali Analytics sebelum memeriksa persetujuan, sehingga statusnya tidak pernah terbawa dari sesi sebelumnya.</p>
 
 <h3>2.4 Google Play Games Services (Papan Peringkat)</h3>
 <p>Jika Anda masuk, Play Games Services dapat mengumpulkan:</p>
@@ -1136,7 +1247,7 @@ th { background: #f0f0f0; }
 </ul>
 
 <h2>4. Iklan yang dipersonalisasi vs. tidak dipersonalisasi</h2>
-<p>Jika Anda berada di Wilayah Ekonomi Eropa, Inggris Raya, atau Swiss, Game menggunakan User Messaging Platform (UMP) dari Google untuk meminta persetujuan iklan Anda melalui formulir persetujuan IAB TCF v2.2 saat pertama kali dibuka. Anda dapat mengizinkan atau menolak iklan yang dipersonalisasi; pilihan Anda diteruskan ke AdMob sebagai string persetujuan TCF standar. Anda dapat mengubahnya kapan saja di Pengaturan > "Preferensi Iklan", yang akan membuka kembali formulir yang sama. Di luar wilayah tersebut, iklan yang dipersonalisasi ditampilkan secara default dan Anda dapat menolaknya melalui pengaturan iklan di perangkat Anda (Android: Setelan > Google > Iklan).</p>
+<p>Jika Anda berada di Wilayah Ekonomi Eropa, Inggris Raya, atau Swiss, Game menggunakan User Messaging Platform (UMP) dari Google untuk meminta persetujuan iklan Anda melalui formulir persetujuan IAB TCF v2.2 saat pertama kali dibuka. Anda dapat mengizinkan atau menolak iklan yang dipersonalisasi; pilihan Anda diteruskan ke AdMob sebagai string persetujuan TCF standar. Anda dapat mengubahnya kapan saja di Pengaturan > "Preferensi Iklan", yang akan membuka kembali formulir yang sama. Di luar wilayah tersebut, iklan yang dipersonalisasi ditampilkan secara default dan Anda dapat menolaknya melalui pengaturan iklan di perangkat Anda (Android: Setelan > Google > Iklan). Pilihan Anda di formulir ini hanya berlaku untuk iklan: di wilayah tersebut, Google Analytics untuk Firebase tetap nonaktif apa pun opsi yang Anda pilih (lihat bagian 2.3).</p>
 
 <h2>5. Permintaan penilaian di toko</h2>
 <p>Game sesekali dapat mengundang Anda untuk menilainya di Google Play. Undangan ini hanya dipicu oleh pencapaian permainan di perangkat (sesi yang dimainkan, ronde yang diselesaikan, dan apakah ronde terakhir Anda mencetak rekor pribadi). Game tidak mengumpulkan maupun mengirimkan apa pun sebagai bagian dari permintaan ini.</p>
@@ -1204,14 +1315,23 @@ th { background: #f0f0f0; }
 <ul><li>ID pengiklanan peranti</li><li>Alamat IP</li><li>Maklumat peranti</li><li>Lokasi anggaran</li><li>Data penggunaan</li></ul>
 
 <h3>2.2 Firebase Crashlytics</h3>
-<ul><li>ID sesi tanpa nama</li><li>Model peranti</li><li>Versi OS</li><li>Versi aplikasi</li><li>Log ralat</li></ul>
+<ul><li>ID sesi tanpa nama (rawak, dicipta semula pada setiap pelancaran; tidak dikaitkan dengan sebarang identiti)</li><li>ID pemasangan Firebase (pengecam tika aplikasi yang dicipta oleh Firebase; ia kekal sama sehingga anda memasang semula Permainan atau mengosongkan datanya)</li><li>Model peranti</li><li>Versi OS</li><li>Versi aplikasi</li><li>Log ralat</li></ul>
 <p><strong>Tiada maklumat peribadi dikumpulkan.</strong></p>
+<p>Untuk membantu kami menghasilkan semula ranap, setiap laporan juga membawa beberapa butiran permainan:</p>
+<ul>
+<li>Watak yang dipilih, gelombang terbaik dan gelombang semasa</li>
+<li>Keputusan semakan fail simpanan (sama ada simpanan kelihatan diubah, tidak konsisten atau tidak boleh dibaca)</li>
+<li>Berapa jam jam peranti tersasar, hanya apabila ketidakpadanan jam dikesan</li>
+<li>Berapa lama aplikasi tergantung, hanya apabila keadaan tergantung dikesan</li>
+<li>Log ringkas peristiwa permainan terkini: gelombang dimulakan, kematian dan tamat permainan (dengan gelombang dan skor), acorn yang dibelanjakan dalam permainan (dengan jumlahnya), perubahan bahasa, keputusan memuatkan dan memaparkan iklan, status borang persetujuan, keputusan semakan jam, log masuk papan pendahulu dan simpanan</li>
+</ul>
+<p>Tiada satu pun daripadanya mengandungi nama, butiran hubungan atau lokasi tepat anda.</p>
 
 <h3>2.3 Google Analytics</h3>
 <ul><li>ID tika aplikasi tanpa nama (dijana oleh Firebase SDK)</li><li>Peristiwa aplikasi</li><li>Jenis peranti</li><li>Negara dan bahasa</li></ul>
 <p>Permainan tidak menghantar sebarang acara permainan tersuai.</p>
-<p>Pengumpulan data Analytics hanya bermula selepas semakan persetujuan iklan (Google UMP) selesai dengan persetujuan diperoleh atau tidak diperlukan; sebelum itu, pengumpulan data Analytics dimatikan.</p>
-<p>Ini terpakai pada setiap pelancaran: Permainan mematikan semula pengumpulan data Analytics setiap kali ia dimulakan.</p>
+<p>Analytics hanya dihidupkan di tempat undang-undang tidak memerlukan persetujuan iklan, iaitu apabila semakan persetujuan Google (UMP) melaporkan bahawa persetujuan tidak diperlukan (contohnya di luar Kawasan Ekonomi Eropah, United Kingdom dan Switzerland).</p>
+<p>Di tempat persetujuan diperlukan, Analytics kekal dimatikan walau apa pun pilihan anda pada borang persetujuan; menerima persetujuan iklan tidak menghidupkannya. Pada setiap pelancaran, Permainan mematikan semula Analytics sebelum semakan persetujuan dijalankan, jadi ia tidak pernah dibawa dari sesi sebelumnya.</p>
 
 <h3>2.4 Google Play Games Services (Papan Pendahulu)</h3>
 <p>Jika anda log masuk, Play Games Services mungkin mengumpul:</p>
@@ -1228,7 +1348,7 @@ th { background: #f0f0f0; }
 </ul>
 
 <h2>4. Iklan diperibadikan berbanding tidak diperibadikan</h2>
-<p>Jika anda berada di Kawasan Ekonomi Eropah, United Kingdom atau Switzerland, Permainan menggunakan User Messaging Platform (UMP) Google untuk meminta persetujuan pengiklanan anda melalui borang persetujuan IAB TCF v2.2 pada pelancaran pertama. Anda boleh membenarkan atau menolak iklan diperibadikan; pilihan anda dihantar kepada AdMob sebagai rentetan persetujuan TCF standard. Anda boleh mengubahnya pada bila-bila masa di Tetapan > "Keutamaan Iklan", yang akan membuka semula borang yang sama. Di luar kawasan ini, iklan diperibadikan dipaparkan secara lalai dan anda boleh memilih untuk tidak menerimanya dalam tetapan pengiklanan peranti anda (Android: Tetapan > Google > Iklan).</p>
+<p>Jika anda berada di Kawasan Ekonomi Eropah, United Kingdom atau Switzerland, Permainan menggunakan User Messaging Platform (UMP) Google untuk meminta persetujuan pengiklanan anda melalui borang persetujuan IAB TCF v2.2 pada pelancaran pertama. Anda boleh membenarkan atau menolak iklan diperibadikan; pilihan anda dihantar kepada AdMob sebagai rentetan persetujuan TCF standard. Anda boleh mengubahnya pada bila-bila masa di Tetapan > "Keutamaan Iklan", yang akan membuka semula borang yang sama. Di luar kawasan ini, iklan diperibadikan dipaparkan secara lalai dan anda boleh memilih untuk tidak menerimanya dalam tetapan pengiklanan peranti anda (Android: Tetapan > Google > Iklan). Pilihan anda pada borang ini hanya meliputi pengiklanan: di kawasan ini, Google Analytics untuk Firebase kekal dimatikan walau apa pun pilihan anda (lihat bahagian 2.3).</p>
 
 <h2>5. Permintaan penilaian di gedung</h2>
 <p>Permainan sekali-sekala boleh menjemput anda menilainya di Google Play. Jemputan ini dicetuskan hanya oleh pencapaian permainan pada peranti (sesi dimainkan, pusingan diselesaikan, dan sama ada pusingan terakhir anda mencipta rekod peribadi). Permainan tidak mengumpul dan tidak menghantar apa-apa sebagai sebahagian daripada permintaan ini.</p>
@@ -1302,13 +1422,23 @@ th { background: #f0f0f0; }
 <h3>2.2 Firebase Crashlytics (Raportowanie awarii)</h3>
 <p>Crashlytics może zbierać:</p>
 <ul>
-<li>Anonimowy identyfikator sesji (generowany losowo, niepowiązany z tożsamością)</li>
+<li>Anonimowy identyfikator sesji (losowy, tworzony od nowa przy każdym uruchomieniu, niepowiązany z tożsamością)</li>
+<li>Identyfikator instalacji Firebase (identyfikator instancji aplikacji tworzony przez Firebase; pozostaje taki sam, dopóki nie zainstalujesz Gry ponownie lub nie wyczyścisz jej danych)</li>
 <li>Model i producenta urządzenia</li>
 <li>Wersję systemu operacyjnego</li>
 <li>Wersję aplikacji</li>
 <li>Logi awarii i błędów</li>
 </ul>
 <p><strong>Nie zbieramy żadnych danych umożliwiających identyfikację osoby.</strong></p>
+<p>Aby pomóc nam odtworzyć awarię, każdy raport zawiera też kilka informacji o grze:</p>
+<ul>
+<li>Wybraną postać, najlepszą falę i bieżącą falę</li>
+<li>Wynik sprawdzenia zapisu gry (czy zapis wyglądał na zmieniony, niespójny lub nieczytelny)</li>
+<li>O ile godzin zegar urządzenia się rozchodził — tylko gdy wykryto niezgodność zegara</li>
+<li>Jak długo aplikacja była zawieszona — tylko gdy wykryto zawieszenie</li>
+<li>Krótki dziennik ostatnich zdarzeń w grze: rozpoczęte fale, śmierci i koniec gry (z falą i wynikiem), żołędzie wydane w grze (z kwotami), zmiany języka, wyniki ładowania i wyświetlania reklam, stan formularza zgody, wyniki sprawdzania zegara, logowanie do tabeli wyników i zapisy gry</li>
+</ul>
+<p>Żadna z tych informacji nie zawiera Twojego imienia i nazwiska, danych kontaktowych ani dokładnej lokalizacji.</p>
 <p>Zobacz <a href="https://firebase.google.com/support/privacy">politykę prywatności Firebase</a>.</p>
 <h3>2.3 Google Analytics dla Firebase</h3>
 <p>Analytics może zbierać:</p>
@@ -1319,8 +1449,8 @@ th { background: #f0f0f0; }
 <li>Ustawienia kraju i języka</li>
 </ul>
 <p>Gra nie wysyła żadnych niestandardowych zdarzeń rozgrywki.</p>
-<p>Zbieranie danych przez Analytics zaczyna się dopiero po zakończeniu sprawdzania zgody na reklamy (Google UMP), gdy zgoda została udzielona lub nie jest wymagana; wcześniej zbieranie danych przez Analytics jest wyłączone.</p>
-<p>Dotyczy to każdego uruchomienia: Gra przy każdym starcie ponownie wyłącza zbieranie danych przez Analytics.</p>
+<p>Analytics jest włączane tylko tam, gdzie prawo nie wymaga zgody na reklamy, czyli tam, gdzie sprawdzanie zgody Google (UMP) wskazuje, że zgoda nie jest potrzebna (na przykład poza Europejskim Obszarem Gospodarczym, Wielką Brytanią i Szwajcarią).</p>
+<p>Tam, gdzie zgoda jest wymagana, Analytics pozostaje wyłączone niezależnie od tego, co wybierzesz w formularzu zgody; zaakceptowanie zgody na reklamy go nie włącza. Przy każdym uruchomieniu Gra ponownie wyłącza Analytics, zanim sprawdzi zgodę, więc jego stan nigdy nie przechodzi z poprzedniej sesji.</p>
 <p><strong>Nie zbieramy żadnych danych umożliwiających identyfikację osoby.</strong></p>
 <h3>2.4 Google Play Games Services (Tabela wyników)</h3>
 <p>Jeśli się zalogujesz, Play Games Services może zbierać:</p>
@@ -1337,7 +1467,7 @@ th { background: #f0f0f0; }
 <li><strong>Raportowanie awarii:</strong> Identyfikacja i naprawa błędów</li>
 </ul>
 <h2>4. Reklamy spersonalizowane vs niespersonalizowane</h2>
-<p>Je&#347;li przebywasz w Europejskim Obszarze Gospodarczym, Wielkiej Brytanii lub Szwajcarii, Gra korzysta z Google User Messaging Platform (UMP), aby przy pierwszym uruchomieniu poprosi&#263; o zgod&#281; na reklamy przez formularz zgodny z IAB TCF v2.2. Mo&#380;esz zezwoli&#263; na reklamy spersonalizowane lub ich odm&#243;wi&#263;; Tw&#243;j wyb&#243;r jest przekazywany do AdMob jako standardowy ci&#261;g zgody TCF. Mo&#380;esz go zmieni&#263; w ka&#380;dej chwili w Ustawienia > "Preferencje reklam", co ponownie otwiera ten sam formularz. Poza tymi regionami domy&#347;lnie wy&#347;wietlane s&#261; reklamy spersonalizowane, kt&#243;re mo&#380;esz wy&#322;&#261;czy&#263; w ustawieniach reklam urz&#261;dzenia (Android: Ustawienia > Google > Reklamy).</p>
+<p>Je&#347;li przebywasz w Europejskim Obszarze Gospodarczym, Wielkiej Brytanii lub Szwajcarii, Gra korzysta z Google User Messaging Platform (UMP), aby przy pierwszym uruchomieniu poprosi&#263; o zgod&#281; na reklamy przez formularz zgodny z IAB TCF v2.2. Mo&#380;esz zezwoli&#263; na reklamy spersonalizowane lub ich odm&#243;wi&#263;; Tw&#243;j wyb&#243;r jest przekazywany do AdMob jako standardowy ci&#261;g zgody TCF. Mo&#380;esz go zmieni&#263; w ka&#380;dej chwili w Ustawienia > "Preferencje reklam", co ponownie otwiera ten sam formularz. Poza tymi regionami domy&#347;lnie wy&#347;wietlane s&#261; reklamy spersonalizowane, kt&#243;re mo&#380;esz wy&#322;&#261;czy&#263; w ustawieniach reklam urz&#261;dzenia (Android: Ustawienia > Google > Reklamy). Twój wybór w tym formularzu dotyczy wyłącznie reklam: w tych regionach Google Analytics dla Firebase pozostaje wyłączone bez względu na wybraną opcję (zobacz sekcję 2.3).</p>
 <h2>5. Prośba o ocenę w sklepie</h2>
 <p>Gra może od czasu do czasu zaprosić Cię do wystawienia oceny w Google Play. Zaproszenie jest wyzwalane wyłącznie przez lokalne kamienie milowe rozgrywki (liczba sesji, ukończone gry oraz to, czy ostatnia gra ustanowiła rekord osobisty). Gra niczego nie zbiera ani nie przesyła w ramach tego monitu.</p>
 <p>Na Androidzie zaproszenie korzysta z funkcji In-App Review Google Play, wyświetlanej przez aplikację Sklep Google Play. Każda ocena lub recenzja, którą napiszesz, trafia do Google i jest przez Google przechowywana, nie przez nas, i podlega <a href="https://policies.google.com/privacy">Polityce prywatności Google</a>. Nie otrzymujemy informacji, czy zostawiłeś recenzję, a Gra nigdy za to nie nagradza. Monit możesz trwale odrzucić w dowolnym momencie.</p>
