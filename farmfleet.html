@@ -27,7 +27,7 @@ a { color: #1a73e8; }
 <body>
 
 <h1>Privacy Policy — Farm Fleet</h1>
-<p class="updated">Last Updated: April 18, 2026</p>
+<p class="updated">Last Updated: December 25, 2026</p>
 
 <h2>1. Introduction</h2>
 <p>Farm Fleet ("the Game") is a free-to-play mobile game developed by Farm Fury Games ("we", "us", "our"). This Privacy Policy explains how we collect, use, and protect your information.</p>
@@ -38,53 +38,81 @@ a { color: #1a73e8; }
 <h3>2.1 Google AdMob</h3>
 <p>We use Google AdMob to display ads. AdMob may collect:</p>
 <ul>
-<li>Device advertising ID (GAID/IDFA)</li>
-<li>IP address (for ad targeting and fraud prevention)</li>
+<li>Device identifiers: the Android advertising ID, the app set ID and, where they apply, other identifiers tied to accounts signed in on the device</li>
+<li>IP address (for ad targeting and fraud prevention), which can show roughly where a device is</li>
 <li>Device type, OS version</li>
-<li>Ad interaction data (impressions, clicks)</li>
+<li>Interaction data (app launch, taps, ad and video views)</li>
+<li>Diagnostics (crash logs, launch time, hangs, energy use of the app and of the ad software)</li>
 </ul>
-<p>You choose between personalized and non-personalized ads on first launch. You can change this in Settings &gt; Ad Preferences at any time.</p>
+<p>You choose between personalized and non-personalized ads on first launch. You can change this in Settings &gt; Change Ad Preferences at any time. Where the law requires it (for example in the EEA and the UK), Google also shows its own consent form, and ads are only loaded after you have answered it.</p>
 <p>For personalized ads, Google may use your advertising ID to show relevant ads based on your interests. For non-personalized ads, Google uses contextual information only.</p>
 <p>Google's Privacy Policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
 
-<h3>2.2 Time Verification (World Time API)</h3>
-<p>On launch the game makes one request to worldtimeapi.org to verify your device clock (this prevents cheating the daily rewards by changing the clock). This request discloses your device's IP address to that service. No other data is sent and nothing is stored. If the service is unreachable the game plays normally with no penalty.</p>
-<p>World Time API terms: <a href="https://worldtimeapi.org">https://worldtimeapi.org</a></p>
+<h3>2.2 Time Verification (Google)</h3>
+<p>On launch, and when a new day begins while it is open, the game makes a request to www.google.com to verify your device clock (this prevents cheating the daily rewards by changing the clock). This request discloses your device's IP address to that service. No other data is sent and nothing is stored. If the service is unreachable the game plays normally with no penalty.</p>
+<p>Google's Privacy Policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
+
+<h3>2.3 Crash Reports (Google Firebase Crashlytics)</h3>
+<p>If the game crashes or runs into a problem, it sends a report to Google Firebase Crashlytics, so that we can repair it. A report contains:</p>
+<ul>
+<li>A random number made new at every launch, and a Firebase installation ID, which stays the same until you reinstall the game or clear its data</li>
+<li>Phone model and maker, Android version, app version, free memory and storage, screen orientation</li>
+<li>What the program was doing when it crashed (stack trace and error messages)</li>
+<li>The stage and the pilot, and the last events of the game: stages, bosses, revives and game overs (with stage and score), ads opened, sharing and rating prompts, saving and loading</li>
+<li>Whether the save file looked damaged or changed, how many hours the phone's clock was off, and how long the game froze, only when that happens</li>
+</ul>
+<p>It contains no name, no contacts, no exact location and no advertising ID. You can switch crash reports off at any time with the "Crash reports" button in Settings &gt; Privacy Policy; reports not sent yet are then deleted.</p>
+<p>Firebase privacy information: <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></p>
 
 <h2>3. How Information Is Used</h2>
 <ul>
 <li>AdMob: To display ads and generate revenue to support free gameplay</li>
 <li>Time verification: To detect device-clock tampering of daily rewards (IP only, not stored)</li>
+<li>Crash reports: To find and repair errors</li>
 <li>We do NOT sell, share, or transfer your personal data to third parties beyond these services</li>
 </ul>
 
 <h2>4. Data Retention</h2>
 <ul>
 <li>AdMob data: Managed by Google per their retention policies</li>
-<li>Game save data: Stored locally in the app's private storage on your device only; uninstalling the app deletes it</li>
+<li>Crash reports: Google keeps them for 90 days, then deletes them</li>
+<li>Game save data: Stored locally in the app's private storage; uninstalling the app deletes it there. If backup is switched on in your phone's settings, Android also keeps a copy of the save file in your own Google account and moves it to a new phone. We cannot see that copy; you can delete it in your Google account</li>
 </ul>
 
 <h2>5. Children's Privacy</h2>
-<p>Farm Fleet is intended for general audiences. We do not knowingly collect personal information from children under 13. The game contains no user accounts, social features, or personal data collection beyond ad delivery.</p>
+<p>Farm Fleet is intended for general audiences. We do not knowingly collect personal information from children under 13. The game has no user accounts, no sign-in, no chat, no friend lists, no user profiles, no user-generated content and no personal data collection beyond ad delivery and crash reports. The only outward-facing feature is the optional score-card share described in Section 6, which sends nothing to us and shows the player no content from anyone else.</p>
 
-<h2>6. App Store Rating Prompt</h2>
+<h2>6. Sharing Your Score</h2>
+<p>After a run you can tap Share to pass your result to another app. This feature:</p>
+<ul>
+<li>Renders the score card entirely on your device (it is a picture of your own game screen plus your score, stage and rank)</li>
+<li>Opens your device's standard Android share sheet, so YOU choose which app receives it</li>
+<li>Sends the card only to the app you pick; we never receive it, never store it and never see who you shared it with</li>
+<li>Contains no account name, no contacts, no location and no advertising ID</li>
+<li>Is entirely optional — the game plays identically if you never use it</li>
+</ul>
+<p>On devices where the share sheet is unavailable, the card text is copied to your clipboard instead.</p>
+
+<h2>7. App Store Rating Prompt</h2>
 <p>The game may ask you to rate it on the Google Play Store after several play sessions. This prompt:</p>
 <ul>
 <li>Does not collect any data</li>
 <li>Does not share any information</li>
-<li>Can be permanently dismissed by tapping "No Thanks"</li>
+<li>Is shown rarely</li>
 </ul>
+<p>On Google Play devices this is Google's own in-app review sheet, which appears over the game and has no "No Thanks" button. It may be offered again after more games; Google limits how often it really appears and does not tell the game whether you rated. Outside Google Play (for example on a sideloaded build), the game shows its own simple dialog instead, whose "Later" button asks again after more games and whose "Never" button ends it permanently.</p>
 
-<h2>7. Your Rights</h2>
+<h2>8. Your Rights</h2>
 <ul>
 <li>You can reset your ad preferences at any time in Settings</li>
 <li>You can opt out of personalized ads through your device's ad settings</li>
+<li>You can switch crash reports off in Settings &gt; Privacy Policy</li>
 </ul>
 
-<h2>8. Changes to This Policy</h2>
+<h2>9. Changes to This Policy</h2>
 <p>We may update this Privacy Policy from time to time. Changes will be posted here with an updated "Last Updated" date.</p>
 
-<h2>9. Contact Us</h2>
+<h2>10. Contact Us</h2>
 <p>For questions about this Privacy Policy:<br>Email: <a href="mailto:farmfurygames@gmail.com">farmfurygames@gmail.com</a></p>
 
 </body>
